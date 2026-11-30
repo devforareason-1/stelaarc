@@ -1,10 +1,12 @@
 # STELAARC — project notes
 
-Marketing site + client demo for STELAARC (Architecture in Steel), a Bengaluru stainless-steel interiors design & manufacturing studio. Also read `AGENTS.md` (Lovable rules: no hand-edited migrations/generated files, no history rewrites).
+Marketing site + client demo for STELAARC (Architecture in Steel), a Bengaluru stainless-steel interiors design & manufacturing studio. Also read `AGENTS.md` (no hand-edited generated files, no history rewrites).
+
+North star: homeowners and builders get custom interiors designed, made and installed by STELAARC. Metric: visitors who submit a project enquiry each month.
 
 ## Stack
-TanStack Start (React 19, file routes, SSR) · Tailwind v4 (config lives in `src/styles.css`) · Vite via `@lovable.dev/vite-tanstack-config` · Vitest.
-Logo + hero film are Lovable-hosted (`src/assets/*.asset.json` → `/__l5e/...`); they 404 on a plain local dev server — expected.
+TanStack Start (React 19, file routes, SSR) · Tailwind v4 (config lives in `src/styles.css`) · plain Vite config (`vite.config.ts`: tailwind, tsconfig paths, TanStack Start, nitro `cloudflare-module` on build, React) · Vitest.
+No Lovable dependency or hosting: all media (photos, `hero-film.mp4`) is local in `src/assets/`. The logo is the CSS text wordmark in `site.tsx`.
 
 ## Commands
 - `npm run dev -- --port 5321 --host 127.0.0.1` (5180 is often taken by another local project)
@@ -17,10 +19,10 @@ Four art directions, each grown from one original hero:
 
 | id | label | hero (`src/components/heroes.tsx`) | tone |
 |---|---|---|---|
-| architectural | 01 Architectural | ShutterHero (was /variant-a) | light ivory, Manrope light |
-| cinematic (default) | 02 Cinematic | FilmHero (original main) | near-black, Cormorant |
-| editorial | 03 Editorial | WindowHero (was /variant-b) | paper/ink, Instrument Serif + Inter Tight |
-| immersive | 04 Immersive | LightHero (was /variant-c) | warm graphite + champagne |
+| architectural | 01 Architectural | ShutterHero (was /variant-a) | Light Architectural Luxury: ivory + limestone, Manrope light |
+| cinematic (default) | 02 Cinematic | FilmHero (original main) | Dark Sculptural Luxury: espresso + bronze, Cormorant |
+| editorial | 03 Editorial | WindowHero (was /variant-b) | Editorial Minimalism: ivory paper/espresso ink, Instrument Serif + Inter Tight |
+| immersive | 04 Immersive | LightHero (was /variant-c) | Warm Material Elegance (light tone): limestone + sand, photos in espresso `.dark` frames |
 
 - URL is the single source of truth: `/?experience=<id>&preview=full|hero` (`validateSearch` in `src/routes/index.tsx`; defaults cinematic/full). Always resolve via `resolveExperience()` — TanStack merges raw root search into child routes, so `useSearch()` can carry invalid values.
 - `/variant-a|b|c` redirect to the matching concept in hero mode.
@@ -35,4 +37,5 @@ Four art directions, each grown from one original hero:
 - `ClipReveal` observes an unclipped wrapper — Chrome never reports a fully clip-path'd target as intersecting.
 - Section transitions (all pages): put `<Seam />` after any dark hero; use `blend-y` instead of `bg-card` for tinted/dark-island bands. Both fade to `--page`, which only html/concept roots set — so nested `.dark` islands still blend into a light page.
 - Only the active hero renders, so alternative hero videos are never downloaded.
+- Colour: "Champagne Atelier" palette. Brand hexes live only as `--brand-*` primitives at the top of `src/styles.css`; components use semantic tokens (`steel` = muted/meta text, `steel-light` = emphasis, `detail` = bronze lines/indicators, `--shadow`, `--overlay`). Bronze `#B29A78` is never text on light grounds; use `--brand-bronze-ink`.
 - Avoid Tailwind `dark:` variants inside concept components (html `.dark` reflects the user theme, not the concept); use tokens or `FullLogo tone=`.

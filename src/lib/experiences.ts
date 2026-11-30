@@ -27,7 +27,7 @@ export const experiences: Record<ExperienceId, ExperienceConfig> = {
   architectural: { id: "architectural", index: "01", label: "Architectural", hero: "Steel Shutters", mood: "Quiet luxury", tone: "light", nav: "minimal", className: "exp-architectural" },
   cinematic: { id: "cinematic", index: "02", label: "Cinematic", hero: "Film", mood: "Dark & dramatic", tone: "dark", nav: "cinematic", className: "exp-cinematic" },
   editorial: { id: "editorial", index: "03", label: "Editorial", hero: "Window in Steel", mood: "Design-forward", tone: "light", nav: "masthead", className: "exp-editorial" },
-  immersive: { id: "immersive", index: "04", label: "Immersive", hero: "Light Study", mood: "Tactile & material", tone: "dark", nav: "floating", className: "exp-immersive" },
+  immersive: { id: "immersive", index: "04", label: "Immersive", hero: "Light Study", mood: "Tactile & material", tone: "light", nav: "floating", className: "exp-immersive" },
 };
 
 export const experienceList = experienceIds.map((id) => experiences[id]);

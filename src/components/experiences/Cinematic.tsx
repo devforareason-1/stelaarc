@@ -26,7 +26,7 @@ export function CinematicSections() {
       {/* Reel: each space is a full-screen frame that slides over the last (pure CSS sticky). */}
       <section aria-label="Spaces" className="relative">
         {reel.map((c, i) => (
-          <article key={c.slug} className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden bg-background shadow-[0_-30px_80px_-10px_rgb(0_0_0/0.7)]">
+          <article key={c.slug} className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden bg-background shadow-[0_-30px_80px_-10px_var(--shadow)]">
             <Parallax src={c.image} alt={c.name} className="absolute inset-0" drift={50} zoom={1.12} imgClassName="brightness-[.9] saturate-[.9]" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-background/30" />
             <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />

@@ -52,7 +52,7 @@ export function FilmHero() {
       </div>
       <div ref={copy} className="relative z-10 flex h-full flex-col justify-end px-6 md:px-12 pb-24 md:pb-28">
         <p className="rise text-[10px] md:text-xs uppercase tracking-[0.45em] text-steel" style={{ animationDelay: "900ms" }}>
-          <span className="inline-block w-10 h-px bg-steel align-middle mr-4" />{heroCopy.eyebrow}
+          <span className="inline-block w-10 h-px bg-detail align-middle mr-4" />{heroCopy.eyebrow}
         </p>
         <h1 className="font-display mt-6 text-[15vw] md:text-[8.5vw] leading-[0.9] tracking-tight">
           <span className="mask"><span className="mask-inner" style={{ animationDelay: "1100ms" }}>{heroCopy.lines[0]}</span></span>

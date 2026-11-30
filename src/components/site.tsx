@@ -33,7 +33,7 @@ export function Logo({ className = "", compact = false }: { className?: string; 
 
 /** Text wordmark. `tone` = the background it sits on; omit to follow the current text colour (site theme / concept tokens). */
 export function FullLogo({ className = "", tone }: { className?: string; tone?: "light" | "dark" }) {
-  const color = tone === "dark" ? "text-[#f2eee6]" : tone === "light" ? "text-[#1c1c1c]" : "text-foreground";
+  const color = tone === "dark" ? "text-[var(--brand-ivory)]" : tone === "light" ? "text-[var(--brand-espresso)]" : "text-foreground";
   return (
     <span role="img" aria-label="STELAARC — Architecture in Steel" className={`flex flex-col justify-center leading-none ${color} ${className}`}>
       <span aria-hidden className="text-[1.6rem] font-medium tracking-[0.42em]">STELAARC</span>
@@ -135,7 +135,7 @@ function ExperienceHeader({ config, overHero, scrolled, open, toggle }: { config
     minimal: solid ? "bg-background/92 backdrop-blur-md border-b border-foreground/10" : "bg-transparent border-b border-foreground/10",
     cinematic: solid ? "bg-background/80 backdrop-blur-xl border-b border-steel/15" : "bg-transparent",
     masthead: solid ? "bg-background border-b-2 border-foreground" : "bg-transparent",
-    floating: `rounded-[28px] border border-foreground/15 backdrop-blur-xl shadow-[0_20px_60px_-25px_rgb(0_0_0/0.8)] ${solid ? "bg-background/85" : "bg-background/30"}`,
+    floating: `rounded-[28px] border border-foreground/15 backdrop-blur-xl shadow-[0_20px_60px_-28px_var(--shadow)] ${solid ? "bg-background/85" : "bg-background/30"}`,
   }[nav];
   const pos = nav === "floating" ? "top-3 md:top-5 inset-x-3 md:inset-x-0 md:mx-auto md:max-w-4xl" : "inset-x-0 top-0";
   const linkCls = "link-line text-foreground/75 hover:text-foreground";

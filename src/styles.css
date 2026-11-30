@@ -12,22 +12,50 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * STELAARC design system — "Champagne Atelier".
  *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
+ * Three layers, all in this file:
+ * 1. Brand primitives (--brand-*): the five palette colours plus the few tonal steps needed
+ *    for depth and accessible text. Change the brand here and only here.
+ * 2. Semantic tokens: the shadcn set (--background, --foreground, --primary, --card, --border,
+ *    --ring, ...) plus STELAARC roles: --steel (muted/meta text), --steel-light (emphasis /
+ *    italic accent), --detail (bronze lines, indicators), --shadow, --overlay, --page.
+ *    Components use only these (via Tailwind: bg-background, text-steel, bg-detail, ...).
+ * 3. Expressions: :root = light (Warm Ivory), .dark = Dark Espresso (user theme + every dark
+ *    hero/island), and the four `.exp-<id>` concept palettes further down.
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Contrast rules: --brand-bronze is decorative or for dark grounds only; on light grounds text
+ * uses --brand-bronze-ink (>=4.5:1 on Ivory/Limestone) and focus uses --brand-bronze-deep (>=3:1).
+ * To add a semantic colour: define it in :root and .dark, then register --color-<name> below.
  */
+
+:root {
+  /* Champagne Atelier — the brand palette */
+  --brand-espresso: #352c24;
+  --brand-bronze: #b29a78;
+  --brand-sand: #c9b9a4;
+  --brand-limestone: #e1d6c7;
+  --brand-ivory: #f5f0e8;
+  /* Tonal steps (depth, borders, accessible text) */
+  --brand-ivory-bright: #faf7f2;
+  --brand-limestone-soft: #ebe3d7;
+  --brand-hairline: #d8ccbb;
+  --brand-sand-soft: #d3c4b0;
+  --brand-champagne: #d8c7ae;
+  --brand-bronze-deep: #8a7457;
+  --brand-bronze-ink: #67563f;
+  --brand-taupe: #645648;
+  --brand-taupe-light: #b3a491;
+  --brand-espresso-soft: #4a3f35;
+  --brand-espresso-raised: #3e342b;
+  --brand-espresso-deep: #2a221c;
+  --brand-espresso-night: #231d18;
+  /* Functional states (muted, in-family) */
+  --brand-error: #9e4a36;
+  --brand-error-light: #e0957f;
+  --brand-success: #5d6b4a;
+  --brand-success-light: #a9b48f;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -53,6 +81,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -66,6 +95,8 @@
   --font-sans: "Manrope", sans-serif;
   --color-steel: var(--steel);
   --color-steel-light: var(--steel-light);
+  --color-detail: var(--detail);
+  --color-overlay: var(--overlay);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -76,77 +107,90 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Light — Warm Ivory ground, Limestone bands, Espresso type. */
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.965 0.012 85);
-  --foreground: oklch(0.21 0.006 260);
-  --card: oklch(0.935 0.013 85);
-  --card-foreground: oklch(0.21 0.006 260);
-  --popover: oklch(0.975 0.01 85);
-  --popover-foreground: oklch(0.21 0.006 260);
-  --primary: oklch(0.21 0.006 260);
-  --primary-foreground: oklch(0.965 0.012 85);
-  --secondary: oklch(0.92 0.012 85);
-  --secondary-foreground: oklch(0.21 0.006 260);
-  --muted: oklch(0.92 0.012 85);
-  --muted-foreground: oklch(0.45 0.01 260);
-  --accent: oklch(0.92 0.012 85);
-  --accent-foreground: oklch(0.21 0.006 260);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.86 0.012 85);
-  --input: oklch(0.82 0.012 85);
-  --ring: oklch(0.55 0.012 250);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.965 0.012 85);
-  --sidebar-foreground: oklch(0.21 0.006 260);
-  --sidebar-primary: oklch(0.21 0.006 260);
-  --sidebar-primary-foreground: oklch(0.965 0.012 85);
-  --sidebar-accent: oklch(0.92 0.012 85);
-  --sidebar-accent-foreground: oklch(0.21 0.006 260);
-  --sidebar-border: oklch(0.86 0.012 85);
-  --sidebar-ring: oklch(0.55 0.012 250);
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-espresso);
+  --card: var(--brand-limestone);
+  --card-foreground: var(--brand-espresso);
+  --popover: var(--brand-ivory-bright);
+  --popover-foreground: var(--brand-espresso);
+  --primary: var(--brand-espresso);
+  --primary-foreground: var(--brand-ivory);
+  --secondary: var(--brand-limestone-soft);
+  --secondary-foreground: var(--brand-espresso);
+  --muted: var(--brand-limestone-soft);
+  --muted-foreground: var(--brand-taupe);
+  --accent: var(--brand-limestone-soft);
+  --accent-foreground: var(--brand-espresso);
+  --destructive: var(--brand-error);
+  --destructive-foreground: var(--brand-ivory);
+  --success: var(--brand-success);
+  --border: var(--brand-hairline);
+  --input: var(--brand-sand);
+  --ring: var(--brand-bronze-deep);
+  --steel: var(--brand-taupe);
+  --steel-light: var(--brand-espresso-soft);
+  --detail: var(--brand-bronze-deep);
+  --overlay: color-mix(in oklab, var(--brand-espresso) 55%, transparent);
+  --shadow: color-mix(in oklab, var(--brand-espresso) 22%, transparent);
+  --chart-1: var(--brand-espresso);
+  --chart-2: var(--brand-bronze-deep);
+  --chart-3: var(--brand-sand);
+  --chart-4: var(--brand-taupe);
+  --chart-5: var(--brand-bronze);
+  --sidebar: var(--brand-ivory);
+  --sidebar-foreground: var(--brand-espresso);
+  --sidebar-primary: var(--brand-espresso);
+  --sidebar-primary-foreground: var(--brand-ivory);
+  --sidebar-accent: var(--brand-limestone-soft);
+  --sidebar-accent-foreground: var(--brand-espresso);
+  --sidebar-border: var(--brand-hairline);
+  --sidebar-ring: var(--brand-bronze-deep);
 }
 
+/* Dark — Espresso ground, Ivory type, Champagne Bronze details. Also every dark hero/island. */
 .dark {
-  --background: oklch(0.16 0.004 260);
-  --foreground: oklch(0.95 0.015 85);
-  --steel: oklch(0.68 0.012 250);
-  --steel-light: oklch(0.82 0.01 250);
-  --card: oklch(0.19 0.005 260);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: var(--brand-espresso-night);
+  --foreground: var(--brand-ivory);
+  --card: var(--brand-espresso);
+  --card-foreground: var(--brand-ivory);
+  --popover: var(--brand-espresso);
+  --popover-foreground: var(--brand-ivory);
+  --primary: var(--brand-ivory);
+  --primary-foreground: var(--brand-espresso);
+  --secondary: var(--brand-espresso-raised);
+  --secondary-foreground: var(--brand-ivory);
+  --muted: var(--brand-espresso-raised);
+  --muted-foreground: var(--brand-taupe-light);
+  --accent: var(--brand-espresso-raised);
+  --accent-foreground: var(--brand-ivory);
+  --destructive: var(--brand-error-light);
+  --destructive-foreground: var(--brand-espresso-night);
+  --success: var(--brand-success-light);
+  --border: color-mix(in oklab, var(--brand-ivory) 11%, transparent);
+  --input: color-mix(in oklab, var(--brand-ivory) 18%, transparent);
+  --ring: var(--brand-bronze);
+  --steel: var(--brand-taupe-light);
+  --steel-light: var(--brand-champagne);
+  --detail: var(--brand-bronze);
+  --exp-accent: var(--brand-bronze);
+  --overlay: color-mix(in oklab, var(--brand-espresso-night) 70%, transparent);
+  --shadow: color-mix(in oklab, #0f0b08 62%, transparent);
+  --chart-1: var(--brand-ivory);
+  --chart-2: var(--brand-bronze);
+  --chart-3: var(--brand-sand);
+  --chart-4: var(--brand-taupe-light);
+  --chart-5: var(--brand-champagne);
+  --sidebar: var(--brand-espresso);
+  --sidebar-foreground: var(--brand-ivory);
+  --sidebar-primary: var(--brand-bronze);
+  --sidebar-primary-foreground: var(--brand-espresso-night);
+  --sidebar-accent: var(--brand-espresso-raised);
+  --sidebar-accent-foreground: var(--brand-ivory);
+  --sidebar-border: color-mix(in oklab, var(--brand-ivory) 11%, transparent);
+  --sidebar-ring: var(--brand-bronze);
 }
 
 @layer base {
@@ -158,15 +202,24 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  /* One consistent keyboard focus indicator: a thin bronze rule, offset like an architectural line. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 1px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand-bronze) 38%, transparent);
+    color: inherit;
+  }
 }
 
-:root { --steel: oklch(0.5 0.014 250); --steel-light: oklch(0.42 0.014 250); }
-.dark { --steel: oklch(0.68 0.012 250); --steel-light: oklch(0.82 0.01 250); }
 @utility eyebrow { display:flex; align-items:center; gap:1rem; font-size:11px; text-transform:uppercase; letter-spacing:.4em; color:var(--steel); }
-@utility link-line { position:relative; &::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.2,.7,.1,1);} &:hover::after{transform:scaleX(1);transform-origin:left;} }
+@utility link-line { position:relative; &::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--detail, currentColor);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.2,.7,.1,1);} &:hover::after{transform:scaleX(1);transform-origin:left;} }
 @utility link-active { &::after{transform:scaleX(1);} }
-@utility btn-primary { position:relative; overflow:hidden; display:inline-flex; gap:.75rem; align-items:center; padding:1.1rem 2rem; font-size:11px; text-transform:uppercase; letter-spacing:.3em; border-radius:var(--btn-radius,0); background:var(--foreground); color:var(--background); transition:all .6s cubic-bezier(.2,.7,.1,1); &:hover{ letter-spacing:.36em; background:var(--steel-light);} }
-@utility btn-ghost { display:inline-flex; align-items:center; padding:1.1rem 2rem; border-radius:var(--btn-radius,0); font-size:11px; text-transform:uppercase; letter-spacing:.3em; border:1px solid color-mix(in oklab, var(--foreground) 35%, transparent); color:var(--foreground); backdrop-filter:blur(6px); transition:all .6s cubic-bezier(.2,.7,.1,1); &:hover{ border-color:var(--foreground); background:color-mix(in oklab, var(--foreground) 8%, transparent);} }
+@utility btn-primary { position:relative; overflow:hidden; display:inline-flex; gap:.75rem; align-items:center; padding:1.1rem 2rem; font-size:11px; text-transform:uppercase; letter-spacing:.3em; border-radius:var(--btn-radius,0); background:var(--foreground); color:var(--background); box-shadow:inset 0 -1px 0 transparent; transition:all .6s cubic-bezier(.2,.7,.1,1); &:hover{ letter-spacing:.36em; background:var(--steel-light); box-shadow:inset 0 -1px 0 var(--detail);} }
+@utility btn-ghost { display:inline-flex; align-items:center; padding:1.1rem 2rem; border-radius:var(--btn-radius,0); font-size:11px; text-transform:uppercase; letter-spacing:.3em; border:1px solid color-mix(in oklab, var(--foreground) 35%, transparent); color:var(--foreground); backdrop-filter:blur(6px); transition:all .6s cubic-bezier(.2,.7,.1,1); &:hover{ border-color:var(--detail); background:color-mix(in oklab, var(--foreground) 6%, transparent);} }
 @utility mask { display:block; overflow:hidden; padding-bottom:.18em; margin-bottom:-.1em; }
 @utility mask-inner { display:inline-block; transform:translateY(110%); animation:mask-up 1.6s cubic-bezier(.2,.7,.1,1) forwards; }
 @utility rise { opacity:0; animation:rise 1.4s cubic-bezier(.2,.7,.1,1) forwards; }
@@ -188,7 +241,7 @@
 @utility shutter { clip-path:inset(100% 0 0 0); animation:shutter 1.6s cubic-bezier(.7,0,.2,1) forwards, zoom 14s ease-out forwards; }
 @keyframes shutter { to { clip-path:inset(0 0 0 0);} }
 
-@utility field { width:100%; background:transparent; border:0; border-bottom:1px solid color-mix(in oklab, var(--foreground) 22%, transparent); padding:.9rem 0; font-size:1rem; color:var(--foreground); outline:none; transition:border-color .5s; &:focus{border-color:var(--foreground);} &::placeholder{color:color-mix(in oklab, var(--foreground) 35%, transparent);} }
+@utility field { width:100%; background:transparent; border:0; border-bottom:1px solid color-mix(in oklab, var(--foreground) 22%, transparent); padding:.9rem 0; font-size:1rem; color:var(--foreground); outline:none; transition:border-color .5s, box-shadow .5s; &:focus{border-color:var(--foreground); box-shadow:0 1px 0 var(--detail);} &:focus-visible{outline:none;} &::placeholder{color:color-mix(in oklab, var(--foreground) 50%, transparent);} &[aria-invalid="true"]{border-color:var(--destructive);} }
 body { transition: background-color .6s ease, color .6s ease; }
 
 /* ───────────────────────── Experience concepts ─────────────────────────
@@ -203,41 +256,51 @@ body { transition: background-color .6s ease, color .6s ease; }
 }
 
 .exp-architectural { --exp-display:"Manrope", sans-serif; --exp-sans:"Manrope", sans-serif; --btn-radius:0; font-family:var(--exp-sans); }
+/* 01 · Light Architectural Luxury — Warm Ivory ground, Soft Limestone planes, Espresso lines. */
 .exp-architectural:not(.dark) {
-  --background: oklch(0.962 0.011 85); --foreground: oklch(0.23 0.006 260); --card: oklch(0.935 0.013 82);
-  --steel: oklch(0.5 0.012 250); --steel-light: oklch(0.36 0.012 250); --border: oklch(0.86 0.012 85);
-  --exp-accent: oklch(0.58 0.04 70); color-scheme: light;
+  --background: var(--brand-ivory); --foreground: var(--brand-espresso); --card: var(--brand-limestone);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-espresso-soft); --border: var(--brand-hairline);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); color-scheme: light;
 }
 .exp-cinematic { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:0; font-family:var(--exp-sans); }
+/* 02 · Dark Sculptural Luxury — Espresso depth, Warm Ivory type, Champagne Bronze as the single detail. */
 .exp-cinematic:not(.dark) {
-  --background: oklch(0.13 0.004 260); --foreground: oklch(0.95 0.012 85); --card: oklch(0.17 0.006 260);
-  --steel: oklch(0.68 0.022 245); --steel-light: oklch(0.84 0.016 245); --border: oklch(1 0 0 / 10%);
-  --exp-accent: oklch(0.74 0.035 245); color-scheme: dark;
+  --background: var(--brand-espresso-night); --foreground: var(--brand-ivory); --card: var(--brand-espresso-deep);
+  --steel: var(--brand-taupe-light); --steel-light: var(--brand-champagne); --border: color-mix(in oklab, var(--brand-ivory) 10%, transparent);
+  --detail: var(--brand-bronze); --exp-accent: var(--brand-bronze); --ring: var(--brand-bronze);
+  --shadow: color-mix(in oklab, #0f0b08 62%, transparent); color-scheme: dark;
 }
 .exp-editorial { --exp-display:"Instrument Serif", serif; --exp-sans:"Inter Tight", sans-serif; --btn-radius:0; font-family:var(--exp-sans); }
+/* 03 · Editorial Minimalism — bright Ivory paper, deep Espresso ink, hairline rules, Bronze used sparingly. */
 .exp-editorial:not(.dark) {
-  --background: oklch(0.975 0.004 95); --foreground: oklch(0.17 0.008 260); --card: oklch(0.935 0.006 95);
-  --steel: oklch(0.47 0.05 252); --steel-light: oklch(0.4 0.08 252); --border: oklch(0.17 0.008 260 / 16%);
-  --exp-accent: oklch(0.45 0.1 255); color-scheme: light;
+  --background: var(--brand-ivory-bright); --foreground: var(--brand-espresso-deep); --card: var(--brand-limestone-soft);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-bronze-ink); --border: color-mix(in oklab, var(--brand-espresso-deep) 15%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); color-scheme: light;
 }
 .exp-immersive { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:999px; font-family:var(--exp-sans); }
+/* 04 · Warm Material Elegance — Soft Limestone ground, Sand Beige bands, umber-bronze accents;
+ * photography sits in Espresso frames (`.dark` islands) so text over images keeps its contrast. */
 .exp-immersive:not(.dark) {
-  --background: oklch(0.15 0.008 60); --foreground: oklch(0.94 0.015 80); --card: oklch(0.19 0.01 60);
-  --steel: oklch(0.72 0.04 75); --steel-light: oklch(0.85 0.05 78); --border: oklch(0.94 0.015 80 / 12%);
-  --exp-accent: oklch(0.79 0.065 75); color-scheme: dark;
+  --background: var(--brand-limestone); --foreground: var(--brand-espresso-deep); --card: var(--brand-sand-soft);
+  --steel: #5e5043; --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 16%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: #5c4c37; color-scheme: light;
 }
 /* Overscroll / gaps take the concept's ground colour. */
-body:has(main.exp-architectural) { background-color: oklch(0.962 0.011 85); }
-body:has(main.exp-cinematic) { background-color: oklch(0.13 0.004 260); }
-body:has(main.exp-editorial) { background-color: oklch(0.975 0.004 95); }
-body:has(main.exp-immersive) { background-color: oklch(0.15 0.008 60); }
+body:has(main.exp-architectural) { background-color: var(--brand-ivory); }
+body:has(main.exp-cinematic) { background-color: var(--brand-espresso-night); }
+body:has(main.exp-editorial) { background-color: var(--brand-ivory-bright); }
+body:has(main.exp-immersive) { background-color: var(--brand-limestone); }
 
 .exp-editorial .eyebrow { letter-spacing:.22em; font-weight:500; }
 .exp-editorial .btn-primary, .exp-editorial .btn-ghost { letter-spacing:.18em; font-weight:500; }
 .exp-editorial .btn-primary:hover { letter-spacing:.24em; }
 .exp-architectural .btn-primary, .exp-architectural .btn-ghost { letter-spacing:.24em; padding:1rem 1.75rem; }
-.exp-immersive .btn-primary { background:var(--exp-accent); color:oklch(0.15 0.008 60); }
-.exp-immersive .btn-primary:hover { background:var(--foreground); }
+/* Immersive: Espresso pill on stone; inside Espresso frames the CTA turns Champagne Bronze. */
+.exp-immersive .btn-primary:hover { background:var(--brand-bronze-ink); }
+.exp-immersive .dark .btn-primary, .exp-immersive.dark .btn-primary { background:var(--brand-bronze); color:var(--brand-espresso-night); }
+.exp-immersive .dark .btn-primary:hover, .exp-immersive.dark .btn-primary:hover { background:var(--brand-ivory); }
+/* Cinematic: Ivory primary that warms to Champagne on hover. */
+.exp-cinematic .btn-primary:hover { background:var(--brand-champagne); color:var(--brand-espresso-night); }
 
 /* Image clip reveal — toggled by data-in from <ClipReveal>. */
 @utility clip-reveal { clip-path:inset(100% 0 0 0); transition:clip-path 1.5s cubic-bezier(.7,0,.2,1); & > img{transform:scale(1.18); transition:transform 2.4s cubic-bezier(.2,.7,.1,1);} &[data-in]{clip-path:inset(0 0 0 0);} &[data-in] > img{transform:scale(1);} }
@@ -255,12 +318,12 @@ body:has(main.exp-immersive) { background-color: oklch(0.15 0.008 60); }
  * --page = the ground colour of the current page. Set only on html (theme) and on concept
  * roots, never by nested `.dark` islands, so an island can always fade back to its page.
  */
-:root { --page: oklch(0.965 0.012 85); --hero-ground: oklch(0.16 0.004 260); --blend: clamp(4rem, 8vw, 9rem); }
-:root.dark { --page: oklch(0.16 0.004 260); }
-.exp-architectural:not(.dark) { --page: oklch(0.962 0.011 85); }
-.exp-cinematic:not(.dark) { --page: oklch(0.13 0.004 260); }
-.exp-editorial:not(.dark) { --page: oklch(0.975 0.004 95); }
-.exp-immersive:not(.dark) { --page: oklch(0.15 0.008 60); }
+:root { --page: var(--brand-ivory); --hero-ground: var(--brand-espresso-night); --blend: clamp(4rem, 8vw, 9rem); }
+:root.dark { --page: var(--brand-espresso-night); }
+.exp-architectural:not(.dark) { --page: var(--brand-ivory); }
+.exp-cinematic:not(.dark) { --page: var(--brand-espresso-night); }
+.exp-editorial:not(.dark) { --page: var(--brand-ivory-bright); }
+.exp-immersive:not(.dark) { --page: var(--brand-limestone); }
 /* Tinted band (bg-card, incl. dark islands on a light page) that fades in from and out to the page. */
 /* Stops follow an ease-in-out curve so the ramp has no visible start/end line. */
 @utility blend-y { background: linear-gradient(in oklab to bottom, var(--page) 0, color-mix(in oklab, var(--page) 85%, var(--card)) calc(var(--blend) * .25), color-mix(in oklab, var(--page) 50%, var(--card)) calc(var(--blend) * .5), color-mix(in oklab, var(--page) 15%, var(--card)) calc(var(--blend) * .75), var(--card) var(--blend), var(--card) calc(100% - var(--blend)), color-mix(in oklab, var(--page) 15%, var(--card)) calc(100% - var(--blend) * .75), color-mix(in oklab, var(--page) 50%, var(--card)) calc(100% - var(--blend) * .5), color-mix(in oklab, var(--page) 85%, var(--card)) calc(100% - var(--blend) * .25), var(--page) 100%); }

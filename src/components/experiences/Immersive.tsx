@@ -1,4 +1,4 @@
-/** 04 — Immersive Material: warm graphite + champagne, layered parallax, macro crops, tactile gallery, scrollytelling. */
+/** 04 — Immersive Material (Warm Material Elegance): limestone + sand grounds, espresso-framed photography, champagne-bronze details, layered parallax, tactile gallery, scrollytelling. */
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import hero from "@/assets/hero.jpg";
@@ -29,7 +29,7 @@ export function ImmersiveSections() {
         <div className="grid md:grid-cols-12 gap-10 items-center">
           <div className="relative md:col-span-6 md:col-start-7 md:order-2">
             <Parallax src={tv} alt="TV and entertainment unit with integrated storage" className="aspect-[4/5] rounded-[28px]" drift={-50} zoom={1.18} />
-            <div className="absolute -bottom-10 -left-4 md:-left-24 w-[46%] md:w-[42%] rounded-[22px] overflow-hidden ring-1 ring-foreground/10 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.7)]">
+            <div className="absolute -bottom-10 -left-4 md:-left-24 w-[46%] md:w-[42%] rounded-[22px] overflow-hidden ring-1 ring-foreground/10 shadow-[0_40px_80px_-30px_var(--shadow)]">
               <Parallax src={vanity} alt="" className="aspect-square" drift={40} zoom={1.6} imgStyle={{ objectPosition: "65% 55%" }} />
             </div>
           </div>
@@ -37,7 +37,7 @@ export function ImmersiveSections() {
             <Reveal><p className={tag}>01 · Material</p></Reveal>
             <Reveal delay={100}><h2 className="font-exp mt-8 text-5xl md:text-7xl font-light leading-[0.95]">{materialStory.title}<br /><span className="italic text-exp-accent">{materialStory.accent}</span></h2></Reveal>
             <Reveal delay={200}><p className="mt-8 max-w-md text-base md:text-lg font-light leading-relaxed text-foreground/70">{materialStory.text}</p></Reveal>
-            <Reveal delay={280}><p className="mt-6 max-w-md text-sm font-light leading-relaxed text-foreground/55">{studioIntro.lead} {studioIntro.accent}</p></Reveal>
+            <Reveal delay={280}><p className="mt-6 max-w-md text-sm font-light leading-relaxed text-foreground/70">{studioIntro.lead} {studioIntro.accent}</p></Reveal>
             <Reveal delay={340}><Link to="/studio" className="btn-ghost mt-10">About the studio</Link></Reveal>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function ImmersiveSections() {
         <div className="grid sm:grid-cols-3 gap-4 md:gap-6">
           {details.map((x, i) => (
             <Reveal key={x.t} delay={i * 120}>
-              <figure className="group relative aspect-[3/4] overflow-hidden rounded-[22px]">
+              <figure className="dark group relative aspect-[3/4] overflow-hidden rounded-[22px] bg-background text-foreground">
                 <img src={x.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover scale-[1.9] transition-transform duration-[2400ms] ease-out group-hover:scale-[2.15]" style={{ objectPosition: x.pos }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" />
                 <span aria-hidden className="absolute top-5 right-5 h-9 w-9 rounded-full border border-foreground/30 grid place-items-center text-[10px] tabular-nums text-foreground/70">{pad(i + 1)}</span>
@@ -66,7 +66,7 @@ export function ImmersiveSections() {
       <Process />
 
       <section aria-labelledby="im-cta" className={`${wrap} py-24 md:py-36`}>
-        <div className="relative overflow-hidden rounded-[32px] min-h-[75svh] flex items-end">
+        <div className="dark relative overflow-hidden rounded-[32px] min-h-[75svh] flex items-end bg-background text-foreground">
           <Parallax src={hero} alt="" className="absolute inset-0" drift={60} zoom={1.2} imgClassName="brightness-[.5] saturate-[.85]" />
           <div className="absolute inset-0 bg-gradient-to-tr from-background/90 via-background/40 to-transparent" />
           <div className="relative z-10 p-7 md:p-16 max-w-3xl">
@@ -102,7 +102,7 @@ function Gallery() {
         <div className="hidden md:flex gap-3">
           {([-1, 1] as const).map((d) => (
             <button key={d} type="button" onClick={() => scroll(d)} aria-label={d < 0 ? "Previous spaces" : "Next spaces"}
-              className="h-12 w-12 rounded-full border border-foreground/25 grid place-items-center transition-colors hover:bg-foreground hover:text-background">
+              className="h-12 w-12 rounded-full border border-foreground/40 grid place-items-center transition-colors hover:bg-foreground hover:text-background">
               <span aria-hidden>{d < 0 ? "←" : "→"}</span>
             </button>
           ))}
@@ -112,7 +112,7 @@ function Gallery() {
         className="mt-12 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-5 md:scroll-px-12 px-5 md:px-12 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none">
         {categories.map((c, i) => (
           <li key={c.slug} className="snap-start shrink-0 w-[80vw] sm:w-[46vw] lg:w-[30vw]">
-            <Link to="/spaces" hash={c.slug} className="group relative block aspect-[3/4] overflow-hidden rounded-[24px] ring-1 ring-foreground/10">
+            <Link to="/spaces" hash={c.slug} className="dark group relative block aspect-[3/4] overflow-hidden rounded-[24px] ring-1 ring-foreground/10 bg-background text-foreground">
               <img src={c.image} alt={c.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.06]" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
@@ -143,7 +143,7 @@ function Process() {
     <section aria-labelledby="im-process" className="blend-y py-24 md:py-36">
       <div className={`${wrap} grid md:grid-cols-2 gap-10 md:gap-20`}>
         <div className="hidden md:block">
-          <div className="sticky top-24 h-[calc(100svh-8rem)] overflow-hidden rounded-[28px]">
+          <div className="dark sticky top-24 h-[calc(100svh-8rem)] overflow-hidden rounded-[28px] bg-background">
             {stepImages.map((src, i) => (
               <img key={i} src={src} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1200ms] ease-out ${active === i ? "opacity-100 scale-100" : "opacity-0 scale-105"}`} />
             ))}
@@ -160,9 +160,9 @@ function Process() {
             {processSteps.map((s, i) => (
               <li key={s.n} data-i={i} ref={(el) => { steps.current[i] = el; }} className="md:min-h-[70svh] flex flex-col justify-center py-10 md:py-0">
                 <ClipReveal src={stepImages[i] ?? hero} alt="" className="md:hidden mb-8 aspect-[4/3] rounded-[20px]" />
-                <span className={`font-exp text-7xl md:text-8xl font-light transition-colors duration-700 ${active === i ? "text-exp-accent" : "text-foreground/20"}`}>{s.n}</span>
+                <span className={`font-exp text-7xl md:text-8xl font-light transition-colors duration-700 ${active === i ? "text-exp-accent" : "text-foreground/25"}`}>{s.n}</span>
                 <h3 className="mt-4 text-2xl md:text-3xl font-light">{s.t}</h3>
-                <p className="mt-4 max-w-md text-base md:text-lg font-light leading-relaxed text-foreground/65">{s.d}</p>
+                <p className="mt-4 max-w-md text-base md:text-lg font-light leading-relaxed text-foreground/75">{s.d}</p>
               </li>
             ))}
           </ol>
@@ -177,11 +177,11 @@ export function ImmersiveFooter() {
   return (
     <footer className={`exp-immersive bg-background text-foreground ${wrap} pt-20 pb-10`}>
       <div className="flex flex-col items-center text-center">
-        <FullLogo tone="dark" className="h-20 w-auto" />
+        <FullLogo tone="light" className="h-20 w-auto" />
         <nav aria-label="Footer" className="mt-12 flex flex-wrap justify-center gap-3">
           {navItems.map((n) => <Link key={n.to} to={n.to} className="rounded-full border border-foreground/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.28em] transition-colors hover:bg-foreground hover:text-background">{n.label}</Link>)}
         </nav>
-        <address className="mt-12 not-italic text-sm font-light leading-relaxed text-foreground/65">
+        <address className="mt-12 not-italic text-sm font-light leading-relaxed text-foreground/75">
           {studioContact.city} · {studioContact.showroom}<br />{studioContact.person} ·{" "}
           <a href={`tel:${studioContact.tel}`} className="link-line">{studioContact.phone}</a> ·{" "}
           <a href={`mailto:${studioContact.email}`} className="link-line">{studioContact.email}</a>
