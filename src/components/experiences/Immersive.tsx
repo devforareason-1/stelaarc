@@ -6,7 +6,7 @@ import factory from "@/assets/factory.jpg";
 import wardrobe from "@/assets/wardrobe.jpg";
 import vanity from "@/assets/vanity.jpg";
 import storage from "@/assets/storage.jpg";
-import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal } from "@/components/site";
+import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, jump } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, Pillars, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { closingCta, factoryStory, kitchenCollections, kitchensSection, materialStory, processSteps } from "@/lib/content";
 import { ClipReveal, Parallax, pad } from "./primitives";
@@ -33,7 +33,7 @@ export function ImmersiveSections() {
             <Reveal><p className={tag}>{materialStory.eyebrow}</p></Reveal>
             <Reveal delay={100}><h2 id="im-material" className="font-exp mt-8 text-5xl md:text-7xl font-light leading-[0.95]">{materialStory.title}<br /><span className="em-accent">{materialStory.accent}</span></h2></Reveal>
             <Reveal delay={200}><p className="mt-8 max-w-md text-base md:text-lg font-light leading-relaxed text-foreground/75">{materialStory.text}</p></Reveal>
-            <Reveal delay={300}><Link to="/why-steel" className="btn-ghost mt-10">{materialStory.cta} <span aria-hidden className="ml-3">→</span></Link></Reveal>
+            <Reveal delay={300}><Link {...jump("steel")} className="btn-ghost mt-10">{materialStory.cta} <span aria-hidden className="ml-3">→</span></Link></Reveal>
           </div>
         </div>
       </section>
@@ -51,7 +51,7 @@ export function ImmersiveSections() {
       <Faq />
       <Brochure />
 
-      <section aria-labelledby="im-cta" className={`${wrap} py-24 md:py-36`}>
+      <section id="enquire" aria-labelledby="im-cta" className={`${wrap} py-24 md:py-36`}>
         <div className="dark relative overflow-hidden rounded-[32px] min-h-[75svh] flex items-end bg-background text-foreground">
           <Parallax src={hero} alt="" className="absolute inset-0" drift={60} zoom={1.2} imgClassName="brightness-[.5] saturate-[.85]" />
           <div className="absolute inset-0 bg-gradient-to-tr from-background/90 via-background/40 to-transparent" />
@@ -75,7 +75,7 @@ function Gallery() {
     el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
   };
   return (
-    <section aria-labelledby="im-spaces" className="pb-24 md:pb-36">
+    <section id="collections" aria-labelledby="im-spaces" className="pb-24 md:pb-36">
       <div className={`${wrap} flex items-end justify-between gap-6`}>
         <div>
           <p className={tag}>{kitchensSection.eyebrow}</p>
@@ -95,7 +95,7 @@ function Gallery() {
         className="mt-12 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-5 md:scroll-px-12 px-5 md:px-12 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none">
         {kitchenCollections.map((c, i) => (
           <li key={c.slug} className="snap-start shrink-0 w-[80vw] sm:w-[46vw] lg:w-[30vw]">
-            <Link to="/collections/kitchens" hash={c.slug} className="dark group relative block aspect-[3/4] overflow-hidden rounded-[24px] ring-1 ring-foreground/10 bg-background text-foreground">
+            <Link {...jump("collections")} className="dark group relative block aspect-[3/4] overflow-hidden rounded-[24px] ring-1 ring-foreground/10 bg-background text-foreground">
               <img src={c.image} alt={`${c.name} kitchen collection (illustrative)`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} className="absolute inset-0 h-full w-full object-cover scale-125 transition-transform duration-[1800ms] ease-out group-hover:scale-[1.32]" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
@@ -107,7 +107,7 @@ function Gallery() {
           </li>
         ))}
       </ul>
-      <div className={`${wrap} mt-10`}><Link to="/collections/kitchens" className="btn-primary">{kitchensSection.cta} <span aria-hidden>→</span></Link></div>
+      <div className={`${wrap} mt-10`}><Link {...jump("collections")} className="btn-primary">{kitchensSection.cta} <span aria-hidden>→</span></Link></div>
     </section>
   );
 }
@@ -124,7 +124,7 @@ function Process() {
     return () => io.disconnect();
   }, []);
   return (
-    <section aria-labelledby="im-process" className="blend-y py-24 md:py-36">
+    <section id="craft" aria-labelledby="im-process" className="blend-y py-24 md:py-36">
       <div className={`${wrap} grid md:grid-cols-2 gap-10 md:gap-20`}>
         <div className="hidden md:block">
           <div className="dark sticky top-24 h-[calc(100svh-8rem)] overflow-hidden rounded-[28px] bg-background">
@@ -151,7 +151,7 @@ function Process() {
               </li>
             ))}
           </ol>
-          <Link to="/craft" className="btn-ghost mt-6">{factoryStory.cta} <span aria-hidden className="ml-3">→</span></Link>
+          <Link {...jump("craft")} className="btn-ghost mt-6">{factoryStory.cta} <span aria-hidden className="ml-3">→</span></Link>
         </div>
       </div>
     </section>
@@ -160,7 +160,7 @@ function Process() {
 
 export function ImmersiveFooter() {
   return (
-    <footer className={`exp-immersive bg-background text-foreground ${wrap} pt-20 pb-10`}>
+    <footer id="studio" className={`exp-immersive bg-background text-foreground ${wrap} pt-20 pb-10`}>
       <div className="flex flex-col items-center text-center">
         <FooterLine className="font-exp text-4xl md:text-6xl font-light leading-none" />
         <FullLogo tone="light" className="mt-14 h-20 w-auto" />

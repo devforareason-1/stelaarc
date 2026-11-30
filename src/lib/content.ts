@@ -186,9 +186,9 @@ export const beyondKitchen = {
   title: "The same steel,",
   accent: "in every room.",
   cards: [
-    { name: "Stellarmoire Wardrobes", text: "Architectural. Refined. Enduring. Sliding, swing-door and walk-in wardrobes built in steel and finished to match your interior.", link: "Explore wardrobes", to: "/collections/wardrobes", image: wardrobe },
-    { name: "StelaAqua Bath Vanities", text: "100% water-resistant. 100% luxurious. The bathroom vanity built to outlast constant humidity.", link: "Explore vanities", to: "/collections/vanities-credenzas", hash: "stelaaqua", image: vanity },
-    { name: "StelaGrand Dining Credenzas", text: "The centrepiece of hospitality. Architectural steel for the room where guests gather.", link: "Explore credenzas", to: "/collections/vanities-credenzas", hash: "stelagrand", image: commercial },
+    { name: "Stellarmoire Wardrobes", text: "Architectural. Refined. Enduring. Sliding, swing-door and walk-in wardrobes built in steel and finished to match your interior.", image: wardrobe },
+    { name: "StelaAqua Bath Vanities", text: "100% water-resistant. 100% luxurious. The bathroom vanity built to outlast constant humidity.", image: vanity },
+    { name: "StelaGrand Dining Credenzas", text: "The centrepiece of hospitality. Architectural steel for the room where guests gather.", image: commercial },
   ],
   strip: "We also design TV units, storage, full-home and commercial interiors.",
   stripCta: "Talk to us",

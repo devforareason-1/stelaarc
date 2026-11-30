@@ -1,7 +1,7 @@
 /** 01 — Architectural Minimalism: ivory ground, light sans type, asymmetric gallery grid, hairlines. */
 import { Link } from "@tanstack/react-router";
 import factory from "@/assets/factory.jpg";
-import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal } from "@/components/site";
+import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, jump } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, Pillars, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { closingCta, factoryStory, kitchenCollections, kitchensSection, materialStory, processSteps, studioContact } from "@/lib/content";
 import { ClipReveal, pad } from "./primitives";
@@ -31,7 +31,7 @@ export function ArchitecturalSections() {
           <div className="md:col-span-8 md:col-start-5">
             <Reveal><h2 id="arch-material" className="font-exp text-[2rem] sm:text-[2.6rem] md:text-[3.5rem] font-extralight leading-[1.1] tracking-[-0.025em]">{materialStory.title} <span className="em-accent">{materialStory.accent}</span></h2></Reveal>
             <Reveal delay={100}><p className="mt-12 max-w-2xl text-[15px] leading-[1.85] font-light text-foreground/75">{materialStory.text}</p></Reveal>
-            <Reveal delay={200}><Link to="/why-steel" className="mt-12 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] link-line">{materialStory.cta} <span aria-hidden>→</span></Link></Reveal>
+            <Reveal delay={200}><Link {...jump("steel")} className="mt-12 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] link-line">{materialStory.cta} <span aria-hidden>→</span></Link></Reveal>
           </div>
         </div>
         <Pillars className="mt-20 md:mt-28" />
@@ -39,7 +39,7 @@ export function ArchitecturalSections() {
 
       <SteelVsWood />
 
-      <section aria-labelledby="arch-kitchens" className={`${wrap} py-28 md:py-44`}>
+      <section id="collections" aria-labelledby="arch-kitchens" className={`${wrap} py-28 md:py-44`}>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-t border-foreground/15 pt-8">
           <p className={label}>{kitchensSection.eyebrow}</p>
           <Reveal><h2 id="arch-kitchens" className="font-exp text-3xl md:text-5xl font-extralight tracking-[-0.02em] md:text-right">{kitchensSection.title} <span className="em-accent">{kitchensSection.accent}</span></h2></Reveal>
@@ -49,7 +49,7 @@ export function ArchitecturalSections() {
           {kitchenCollections.map((c, i) => {
             const p = plates[i] ?? plates[0]!;
             return (
-              <Link key={c.slug} to="/collections/kitchens" hash={c.slug} className={`group block ${p.col}`}>
+              <Link key={c.slug} {...jump("collections")} className={`group block ${p.col}`}>
                 <ClipReveal src={c.image} alt={`${c.name} kitchen collection (illustrative)`} className={p.ratio}
                   imgClassName="scale-125 transition-[transform,filter] duration-[1600ms] ease-out group-hover:scale-[1.3] saturate-[.85] group-hover:saturate-100" imgStyle={{ objectPosition: c.pos }} />
                 <div className="mt-5 grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-3 border-b border-foreground/10 pb-5">
@@ -65,20 +65,20 @@ export function ArchitecturalSections() {
             );
           })}
         </div>
-        <Reveal><Link to="/collections/kitchens" className="btn-primary mt-20">{kitchensSection.cta} <span aria-hidden>→</span></Link></Reveal>
+        <Reveal><Link {...jump("collections")} className="btn-primary mt-20">{kitchensSection.cta} <span aria-hidden>→</span></Link></Reveal>
       </section>
 
       <BeyondKitchen />
       <Finishes />
       <Advantage />
 
-      <section aria-labelledby="arch-method" className={`blend-y ${wrap} py-28 md:py-40`}>
+      <section id="craft" aria-labelledby="arch-method" className={`blend-y ${wrap} py-28 md:py-40`}>
         <div className="grid md:grid-cols-12 gap-y-12 md:gap-x-8 items-end">
           <div className="md:col-span-5">
             <p className={label}>{factoryStory.eyebrow}</p>
             <Reveal><h2 id="arch-method" className="font-exp mt-10 text-4xl md:text-6xl font-extralight leading-[1.05] tracking-[-0.03em]">{factoryStory.title}<br /><span className="em-accent">{factoryStory.accent}</span></h2></Reveal>
             <Reveal delay={120}><p className="mt-8 max-w-md text-[15px] leading-[1.85] font-light text-foreground/70">{factoryStory.text}</p></Reveal>
-            <Reveal delay={180}><Link to="/craft" className="mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] link-line">{factoryStory.cta} <span aria-hidden>→</span></Link></Reveal>
+            <Reveal delay={180}><Link {...jump("craft")} className="mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] link-line">{factoryStory.cta} <span aria-hidden>→</span></Link></Reveal>
           </div>
           <figure className="md:col-span-6 md:col-start-7">
             <ClipReveal src={factory} alt="Precision steel fabrication in the STELAARC factory" className="aspect-[4/3]" />
@@ -101,7 +101,7 @@ export function ArchitecturalSections() {
       <Faq />
       <Brochure />
 
-      <section aria-labelledby="arch-cta" className={`${wrap} py-28 md:py-44`}>
+      <section id="enquire" aria-labelledby="arch-cta" className={`${wrap} py-28 md:py-44`}>
         <div className="grid md:grid-cols-12 gap-y-12 md:gap-x-8 border-t border-foreground/15 pt-8">
           <p className={`${label} md:col-span-3`}>{closingCta.eyebrow}</p>
           <div className="md:col-span-9">
@@ -125,7 +125,7 @@ export function ArchitecturalSections() {
 
 export function ArchitecturalFooter() {
   return (
-    <footer className={`exp-architectural bg-background text-foreground ${wrap} pt-20 pb-10 border-t border-foreground/15`}>
+    <footer id="studio" className={`exp-architectural bg-background text-foreground ${wrap} pt-20 pb-10 border-t border-foreground/15`}>
       <FooterLine className="font-exp text-3xl md:text-5xl font-extralight tracking-[-0.02em] leading-tight" />
       <div className="mt-16 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4"><FullLogo tone="light" className="h-14 w-auto" /></div>

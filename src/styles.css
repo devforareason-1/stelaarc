@@ -349,3 +349,7 @@ body:has(main.exp-showroom) { background-color: var(--brand-ivory-bright); }
 @utility blend-y { background: linear-gradient(in oklab to bottom, var(--page) 0, color-mix(in oklab, var(--page) 85%, var(--card)) calc(var(--blend) * .25), color-mix(in oklab, var(--page) 50%, var(--card)) calc(var(--blend) * .5), color-mix(in oklab, var(--page) 15%, var(--card)) calc(var(--blend) * .75), var(--card) var(--blend), var(--card) calc(100% - var(--blend)), color-mix(in oklab, var(--page) 15%, var(--card)) calc(100% - var(--blend) * .75), color-mix(in oklab, var(--page) 50%, var(--card)) calc(100% - var(--blend) * .5), color-mix(in oklab, var(--page) 85%, var(--card)) calc(100% - var(--blend) * .25), var(--page) 100%); }
 /* Hand-off from a dark hero to whatever the page ground is (see <Seam />). */
 @utility seam { display:block; height:calc(var(--blend) * 1.25); pointer-events:none; background:linear-gradient(in oklab to bottom, var(--hero-ground) 0%, color-mix(in oklab, var(--hero-ground) 88%, var(--page)) 25%, color-mix(in oklab, var(--hero-ground) 50%, var(--page)) 50%, color-mix(in oklab, var(--hero-ground) 12%, var(--page)) 75%, var(--page) 100%); }
+
+/* Landing-only build: nav links jump to sections on "/" — clear the fixed header and glide there. */
+html { scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
