@@ -17,6 +17,11 @@ import { Route as StudioRouteImport } from './routes/studio'
 import { Route as VariantARouteImport } from './routes/variant-a'
 import { Route as VariantBRouteImport } from './routes/variant-b'
 import { Route as VariantCRouteImport } from './routes/variant-c'
+import { Route as WhySteelRouteImport } from './routes/why-steel'
+import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
+import { Route as CollectionsKitchensRouteImport } from './routes/collections.kitchens'
+import { Route as CollectionsVanitiesCredenzasRouteImport } from './routes/collections.vanities-credenzas'
+import { Route as CollectionsWardrobesRouteImport } from './routes/collections.wardrobes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +63,32 @@ const VariantCRoute = VariantCRouteImport.update({
   path: '/variant-c',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhySteelRoute = WhySteelRouteImport.update({
+  id: '/why-steel',
+  path: '/why-steel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
+  id: '/collections/',
+  path: '/collections/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsKitchensRoute = CollectionsKitchensRouteImport.update({
+  id: '/collections/kitchens',
+  path: '/collections/kitchens',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsVanitiesCredenzasRoute =
+  CollectionsVanitiesCredenzasRouteImport.update({
+    id: '/collections/vanities-credenzas',
+    path: '/collections/vanities-credenzas',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CollectionsWardrobesRoute = CollectionsWardrobesRouteImport.update({
+  id: '/collections/wardrobes',
+  path: '/collections/wardrobes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +99,11 @@ export interface FileRoutesByFullPath {
   '/variant-a': typeof VariantARoute
   '/variant-b': typeof VariantBRoute
   '/variant-c': typeof VariantCRoute
+  '/why-steel': typeof WhySteelRoute
+  '/collections/kitchens': typeof CollectionsKitchensRoute
+  '/collections/vanities-credenzas': typeof CollectionsVanitiesCredenzasRoute
+  '/collections/wardrobes': typeof CollectionsWardrobesRoute
+  '/collections/': typeof CollectionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +114,11 @@ export interface FileRoutesByTo {
   '/variant-a': typeof VariantARoute
   '/variant-b': typeof VariantBRoute
   '/variant-c': typeof VariantCRoute
+  '/why-steel': typeof WhySteelRoute
+  '/collections/kitchens': typeof CollectionsKitchensRoute
+  '/collections/vanities-credenzas': typeof CollectionsVanitiesCredenzasRoute
+  '/collections/wardrobes': typeof CollectionsWardrobesRoute
+  '/collections': typeof CollectionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +130,11 @@ export interface FileRoutesById {
   '/variant-a': typeof VariantARoute
   '/variant-b': typeof VariantBRoute
   '/variant-c': typeof VariantCRoute
+  '/why-steel': typeof WhySteelRoute
+  '/collections/kitchens': typeof CollectionsKitchensRoute
+  '/collections/vanities-credenzas': typeof CollectionsVanitiesCredenzasRoute
+  '/collections/wardrobes': typeof CollectionsWardrobesRoute
+  '/collections/': typeof CollectionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +147,11 @@ export interface FileRouteTypes {
     | '/variant-a'
     | '/variant-b'
     | '/variant-c'
+    | '/why-steel'
+    | '/collections/kitchens'
+    | '/collections/vanities-credenzas'
+    | '/collections/wardrobes'
+    | '/collections/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +162,11 @@ export interface FileRouteTypes {
     | '/variant-a'
     | '/variant-b'
     | '/variant-c'
+    | '/why-steel'
+    | '/collections/kitchens'
+    | '/collections/vanities-credenzas'
+    | '/collections/wardrobes'
+    | '/collections'
   id:
     | '__root__'
     | '/'
@@ -121,6 +177,11 @@ export interface FileRouteTypes {
     | '/variant-a'
     | '/variant-b'
     | '/variant-c'
+    | '/why-steel'
+    | '/collections/kitchens'
+    | '/collections/vanities-credenzas'
+    | '/collections/wardrobes'
+    | '/collections/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +193,11 @@ export interface RootRouteChildren {
   VariantARoute: typeof VariantARoute
   VariantBRoute: typeof VariantBRoute
   VariantCRoute: typeof VariantCRoute
+  WhySteelRoute: typeof WhySteelRoute
+  CollectionsKitchensRoute: typeof CollectionsKitchensRoute
+  CollectionsVanitiesCredenzasRoute: typeof CollectionsVanitiesCredenzasRoute
+  CollectionsWardrobesRoute: typeof CollectionsWardrobesRoute
+  CollectionsIndexRoute: typeof CollectionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +258,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VariantCRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/why-steel': {
+      id: '/why-steel'
+      path: '/why-steel'
+      fullPath: '/why-steel'
+      preLoaderRoute: typeof WhySteelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/': {
+      id: '/collections/'
+      path: '/collections'
+      fullPath: '/collections/'
+      preLoaderRoute: typeof CollectionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/kitchens': {
+      id: '/collections/kitchens'
+      path: '/collections/kitchens'
+      fullPath: '/collections/kitchens'
+      preLoaderRoute: typeof CollectionsKitchensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/vanities-credenzas': {
+      id: '/collections/vanities-credenzas'
+      path: '/collections/vanities-credenzas'
+      fullPath: '/collections/vanities-credenzas'
+      preLoaderRoute: typeof CollectionsVanitiesCredenzasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/wardrobes': {
+      id: '/collections/wardrobes'
+      path: '/collections/wardrobes'
+      fullPath: '/collections/wardrobes'
+      preLoaderRoute: typeof CollectionsWardrobesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +305,11 @@ const rootRouteChildren: RootRouteChildren = {
   VariantARoute: VariantARoute,
   VariantBRoute: VariantBRoute,
   VariantCRoute: VariantCRoute,
+  WhySteelRoute: WhySteelRoute,
+  CollectionsKitchensRoute: CollectionsKitchensRoute,
+  CollectionsVanitiesCredenzasRoute: CollectionsVanitiesCredenzasRoute,
+  CollectionsWardrobesRoute: CollectionsWardrobesRoute,
+  CollectionsIndexRoute: CollectionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

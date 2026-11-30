@@ -8,14 +8,14 @@ describe("experience search params", () => {
   it("drops invalid values instead of throwing", () => {
     expect(validateExperienceSearch({ experience: "neon", preview: 3, other: "x" })).toEqual({});
   });
-  it("falls back to the cinematic full experience", () => {
+  it("falls back to the immersive full experience", () => {
     const r = resolveExperience({});
-    expect(r.config.id).toBe("cinematic");
+    expect(r.config.id).toBe("immersive");
     expect(r.preview).toBe("full");
   });
   it("resolves unvalidated raw search safely", () => {
     const r = resolveExperience({ experience: "neon", preview: "zzz" });
-    expect([r.config.id, r.preview]).toEqual(["cinematic", "full"]);
+    expect([r.config.id, r.preview]).toEqual(["immersive", "full"]);
   });
   it("has a config for every id", () => {
     for (const id of experienceIds) expect(experiences[id].className).toBe(`exp-${id}`);

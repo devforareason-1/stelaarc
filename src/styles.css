@@ -243,6 +243,10 @@
 
 @utility field { width:100%; background:transparent; border:0; border-bottom:1px solid color-mix(in oklab, var(--foreground) 22%, transparent); padding:.9rem 0; font-size:1rem; color:var(--foreground); outline:none; transition:border-color .5s, box-shadow .5s; &:focus{border-color:var(--foreground); box-shadow:0 1px 0 var(--detail);} &:focus-visible{outline:none;} &::placeholder{color:color-mix(in oklab, var(--foreground) 50%, transparent);} &[aria-invalid="true"]{border-color:var(--destructive);} }
 body { transition: background-color .6s ease, color .6s ease; }
+/* Emphasised half of a two-part heading. Italic + steel-light by default; concepts restyle it via
+ * --em-style/--em-color. `.dark` islands reset the colour so it never inherits a light-ground value. */
+@utility em-accent { font-style:var(--em-style, italic); color:var(--em-color, var(--steel-light)); }
+.dark { --em-color: initial; }
 
 /* ───────────────────────── Experience concepts ─────────────────────────
  * Each landing-page concept is a scoped token set. Fonts/shape tokens always apply;
@@ -285,12 +289,27 @@ body { transition: background-color .6s ease, color .6s ease; }
   --steel: #5e5043; --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 16%, transparent);
   --detail: var(--brand-bronze-deep); --exp-accent: #5c4c37; color-scheme: light;
 }
+.exp-showroom { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:999px; font-family:var(--exp-sans); }
+/* 05 · Showroom — customer-first: bright Ivory ground, Limestone cards, Espresso pills, Bronze-ink accents. */
+.exp-showroom:not(.dark) {
+  --background: var(--brand-ivory-bright); --foreground: var(--brand-espresso-deep); --card: var(--brand-limestone);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 14%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); color-scheme: light;
+}
+.exp-showroom:not(.dark) { --em-color: var(--brand-bronze-ink); }
+.exp-showroom .btn-primary:hover { background:var(--brand-bronze-ink); color:var(--brand-ivory); }
+.exp-showroom .dark .btn-primary:hover, .exp-showroom.dark .btn-primary:hover { background:var(--brand-bronze); color:var(--brand-espresso-night); }
+
 /* Overscroll / gaps take the concept's ground colour. */
 body:has(main.exp-architectural) { background-color: var(--brand-ivory); }
 body:has(main.exp-cinematic) { background-color: var(--brand-espresso-night); }
 body:has(main.exp-editorial) { background-color: var(--brand-ivory-bright); }
 body:has(main.exp-immersive) { background-color: var(--brand-limestone); }
+body:has(main.exp-showroom) { background-color: var(--brand-ivory-bright); }
 
+.exp-architectural { --em-style: normal; }
+.exp-architectural:not(.dark) { --em-color: var(--brand-taupe); }
+.exp-immersive:not(.dark) { --em-color: #5c4c37; }
 .exp-editorial .eyebrow { letter-spacing:.22em; font-weight:500; }
 .exp-editorial .btn-primary, .exp-editorial .btn-ghost { letter-spacing:.18em; font-weight:500; }
 .exp-editorial .btn-primary:hover { letter-spacing:.24em; }
@@ -324,6 +343,7 @@ body:has(main.exp-immersive) { background-color: var(--brand-limestone); }
 .exp-cinematic:not(.dark) { --page: var(--brand-espresso-night); }
 .exp-editorial:not(.dark) { --page: var(--brand-ivory-bright); }
 .exp-immersive:not(.dark) { --page: var(--brand-limestone); }
+.exp-showroom:not(.dark) { --page: var(--brand-ivory-bright); }
 /* Tinted band (bg-card, incl. dark islands on a light page) that fades in from and out to the page. */
 /* Stops follow an ease-in-out curve so the ramp has no visible start/end line. */
 @utility blend-y { background: linear-gradient(in oklab to bottom, var(--page) 0, color-mix(in oklab, var(--page) 85%, var(--card)) calc(var(--blend) * .25), color-mix(in oklab, var(--page) 50%, var(--card)) calc(var(--blend) * .5), color-mix(in oklab, var(--page) 15%, var(--card)) calc(var(--blend) * .75), var(--card) var(--blend), var(--card) calc(100% - var(--blend)), color-mix(in oklab, var(--page) 15%, var(--card)) calc(100% - var(--blend) * .75), color-mix(in oklab, var(--page) 50%, var(--card)) calc(100% - var(--blend) * .5), color-mix(in oklab, var(--page) 85%, var(--card)) calc(100% - var(--blend) * .25), var(--page) 100%); }

@@ -15,22 +15,26 @@ No Lovable dependency or hosting: all media (photos, `hero-film.mp4`) is local i
 - Lint: the codebase is intentionally not Prettier-formatted; check real issues with `npx eslint src --rule "prettier/prettier: off"`.
 
 ## Concept showcase (landing page "/")
-Four art directions, each grown from one original hero:
+Five art directions (01–04 grown from the original heroes, 05 added as a customer-first one):
 
 | id | label | hero (`src/components/heroes.tsx`) | tone |
 |---|---|---|---|
 | architectural | 01 Architectural | ShutterHero (was /variant-a) | Light Architectural Luxury: ivory + limestone, Manrope light |
-| cinematic (default) | 02 Cinematic | FilmHero (original main) | Dark Sculptural Luxury: espresso + bronze, Cormorant |
+| cinematic | 02 Cinematic | FilmHero (original main) | Dark Sculptural Luxury: espresso + bronze, Cormorant |
 | editorial | 03 Editorial | WindowHero (was /variant-b) | Editorial Minimalism: ivory paper/espresso ink, Instrument Serif + Inter Tight |
-| immersive | 04 Immersive | LightHero (was /variant-c) | Warm Material Elegance (light tone): limestone + sand, photos in espresso `.dark` frames |
+| immersive (default — picked as the strongest) | 04 Immersive | LightHero (was /variant-c) | Warm Material Elegance (light tone): limestone + sand, photos in espresso `.dark` frames |
+| showroom | 05 Showroom | ShowroomHero (`experiences/Showroom.tsx`) | Customer-first (light): X-ray hero — drag to peel the finish back to the steel frame; look-first collection picker → pre-filled enquiry; big "Up to 10 years vs 25+ years" proof card; 4-step how-it-works |
 
-- URL is the single source of truth: `/?experience=<id>&preview=full|hero` (`validateSearch` in `src/routes/index.tsx`; defaults cinematic/full). Always resolve via `resolveExperience()` — TanStack merges raw root search into child routes, so `useSearch()` can carry invalid values.
+- URL is the single source of truth: `/?experience=<id>&preview=full|hero` (`validateSearch` in `src/routes/index.tsx`; defaults immersive/full). Always resolve via `resolveExperience()` — TanStack merges raw root search into child routes, so `useSearch()` can carry invalid values.
 - `/variant-a|b|c` redirect to the matching concept in hero mode.
 - `preview=hero` → concept hero + baseline `HomeSections` + baseline header/footer (respects the user light/dark toggle). `preview=full` → concept tokens + its own sections, header style and footer.
 - Registry/identity: `src/lib/experiences.ts`. Palettes/fonts/button shape: `.exp-<id>` blocks in `src/styles.css` (palette only applies where the element is not `.dark`, so light concepts can flip the header dark over the hero).
-- Sections + footers per concept: `src/components/experiences/{Architectural,Cinematic,Editorial,Immersive}.tsx`; mapping + `ExperienceFooter` in `experiences/index.tsx`; header variants (`ExperienceHeader`, keyed by `config.nav`) in `src/components/site.tsx`. Header/footer read the concept from the URL via `useExperience()`.
-- Demo toolbar: `src/components/demo/ExperienceSwitcher.tsx` (only on "/"). Keys: 1–4 concept, M hero/full, H hide/show.
-- Shared factual copy lives in `src/lib/content.ts` — never invent facts, stats, testimonials or projects.
+- Sections + footers per concept: `src/components/experiences/{Architectural,Cinematic,Editorial,Immersive,Showroom}.tsx`; mapping + `ExperienceFooter` in `experiences/index.tsx`; header variants (`ExperienceHeader`, keyed by `config.nav`) in `src/components/site.tsx`. Header/footer read the concept from the URL via `useExperience()`.
+- Demo toolbar: `src/components/demo/ExperienceSwitcher.tsx` (only on "/"). Keys: 1–5 concept, M hero/full, H hide/show.
+- Shared factual copy lives in `src/lib/content.ts` — never invent facts, stats, testimonials or projects. It follows the client's Website Copy Deck v1.0; deck lines marked `[CONFIRM]` with no wording are left out until answered.
+- Homepage sections from the deck (trust bar, pillars, steel vs wood, finishes, advantage, FAQ, brochure) are shared components in `src/components/home/blocks.tsx`; each concept keeps its own material intro, collections showcase, craft and closing CTA.
+- Pages: `/studio`, `/why-steel`, `/collections` (→ `/collections/kitchens`), `/collections/wardrobes`, `/collections/vanities-credenzas`, `/craft`, `/enquire` (`?interest=&collection=` prefill). `/spaces` redirects to kitchens.
+- No form backend yet: the enquiry and brochure forms open WhatsApp to the studio with the details pre-filled.
 
 ## Conventions / decisions
 - Motion: scroll/mouse effects write styles via refs in rAF (no per-frame React state); pause off-screen; honour `prefers-reduced-motion` (CSS also zeroes animation delays).

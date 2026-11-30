@@ -6,6 +6,7 @@ import { ArchitecturalFooter, ArchitecturalSections } from "./Architectural";
 import { CinematicFooter, CinematicSections } from "./Cinematic";
 import { EditorialFooter, EditorialSections } from "./Editorial";
 import { ImmersiveFooter, ImmersiveSections } from "./Immersive";
+import { ShowroomFooter, ShowroomSections } from "./Showroom";
 
 /** Below-the-hero page body for each concept in "Full Experience" mode. */
 export const sectionsByExperience: Record<ExperienceId, ComponentType> = {
@@ -13,6 +14,7 @@ export const sectionsByExperience: Record<ExperienceId, ComponentType> = {
   cinematic: CinematicSections,
   editorial: EditorialSections,
   immersive: ImmersiveSections,
+  showroom: ShowroomSections,
 };
 
 export const footerByExperience: Record<ExperienceId, ComponentType> = {
@@ -20,6 +22,7 @@ export const footerByExperience: Record<ExperienceId, ComponentType> = {
   cinematic: CinematicFooter,
   editorial: EditorialFooter,
   immersive: ImmersiveFooter,
+  showroom: ShowroomFooter,
 };
 
 

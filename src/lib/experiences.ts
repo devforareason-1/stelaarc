@@ -1,8 +1,8 @@
 /**
- * Central registry for the four landing-page concepts shown in the client demo.
+ * Central registry for the five landing-page concepts shown in the client demo.
  * Visual tokens live in styles.css under `.exp-<id>`; this file holds identity + behaviour.
  */
-export const experienceIds = ["architectural", "cinematic", "editorial", "immersive"] as const;
+export const experienceIds = ["architectural", "cinematic", "editorial", "immersive", "showroom"] as const;
 export type ExperienceId = (typeof experienceIds)[number];
 
 export const previewModes = ["full", "hero"] as const;
@@ -28,11 +28,12 @@ export const experiences: Record<ExperienceId, ExperienceConfig> = {
   cinematic: { id: "cinematic", index: "02", label: "Cinematic", hero: "Film", mood: "Dark & dramatic", tone: "dark", nav: "cinematic", className: "exp-cinematic" },
   editorial: { id: "editorial", index: "03", label: "Editorial", hero: "Window in Steel", mood: "Design-forward", tone: "light", nav: "masthead", className: "exp-editorial" },
   immersive: { id: "immersive", index: "04", label: "Immersive", hero: "Light Study", mood: "Tactile & material", tone: "light", nav: "floating", className: "exp-immersive" },
+  showroom: { id: "showroom", index: "05", label: "Showroom", hero: "Steel X-ray", mood: "Customer-first & interactive", tone: "light", nav: "minimal", className: "exp-showroom" },
 };
 
 export const experienceList = experienceIds.map((id) => experiences[id]);
 
-export const DEFAULT_EXPERIENCE: ExperienceId = "cinematic";
+export const DEFAULT_EXPERIENCE: ExperienceId = "immersive";
 export const DEFAULT_PREVIEW: PreviewMode = "full";
 
 export const isExperience = (v: unknown): v is ExperienceId => typeof v === "string" && (experienceIds as readonly string[]).includes(v);
