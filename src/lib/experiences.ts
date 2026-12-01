@@ -1,8 +1,8 @@
 /**
- * Central registry for the five landing-page concepts shown in the client demo.
+ * Central registry for the six landing-page concepts shown in the client demo.
  * Visual tokens live in styles.css under `.exp-<id>`; this file holds identity + behaviour.
  */
-export const experienceIds = ["architectural", "cinematic", "editorial", "immersive", "showroom"] as const;
+export const experienceIds = ["architectural", "cinematic", "editorial", "immersive", "showroom", "viewer"] as const;
 export type ExperienceId = (typeof experienceIds)[number];
 
 export const previewModes = ["full", "hero"] as const;
@@ -29,6 +29,7 @@ export const experiences: Record<ExperienceId, ExperienceConfig> = {
   editorial: { id: "editorial", index: "03", label: "Editorial", hero: "Window in Steel", mood: "Design-forward", tone: "light", nav: "masthead", className: "exp-editorial" },
   immersive: { id: "immersive", index: "04", label: "Immersive", hero: "Light Study", mood: "Tactile & material", tone: "light", nav: "floating", className: "exp-immersive" },
   showroom: { id: "showroom", index: "05", label: "Showroom", hero: "Steel X-ray", mood: "Customer-first & interactive", tone: "light", nav: "minimal", className: "exp-showroom" },
+  viewer: { id: "viewer", index: "06", label: "Room Viewer", hero: "Room Viewer", mood: "Explore the room", tone: "light", nav: "floating", className: "exp-viewer" },
 };
 
 export const experienceList = experienceIds.map((id) => experiences[id]);

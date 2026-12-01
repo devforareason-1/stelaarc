@@ -300,12 +300,44 @@ body { transition: background-color .6s ease, color .6s ease; }
 .exp-showroom .btn-primary:hover { background:var(--brand-bronze-ink); color:var(--brand-ivory); }
 .exp-showroom .dark .btn-primary:hover, .exp-showroom.dark .btn-primary:hover { background:var(--brand-bronze); color:var(--brand-espresso-night); }
 
+.exp-viewer { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:999px; font-family:var(--exp-sans); }
+/* 06 · Room Viewer — the hero is an interactive frame over a blurred room; the page below is warm Limestone. */
+.exp-viewer:not(.dark) {
+  --background: var(--brand-ivory); --foreground: var(--brand-espresso-deep); --card: var(--brand-limestone);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 14%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); --em-color: var(--brand-bronze-ink); color-scheme: light;
+}
+.exp-viewer .dark .btn-primary:hover, .exp-viewer.dark .btn-primary:hover { background:var(--brand-bronze); color:var(--brand-espresso-night); }
+/* Viewer motion: the frame tilts and lands; rooms swap with a motion-blur swipe; dots and cards pop. */
+@utility viewer-land { transform-origin:50% 100%; animation:viewer-land 1.5s cubic-bezier(.2,.75,.15,1) both; }
+@utility scene-in-right { animation:scene-in-right .9s cubic-bezier(.65,0,.25,1) both; }
+@utility scene-in-left { animation:scene-in-left .9s cubic-bezier(.65,0,.25,1) both; }
+@utility scene-out-left { animation:scene-out-left .9s cubic-bezier(.65,0,.25,1) both; }
+@utility scene-out-right { animation:scene-out-right .9s cubic-bezier(.65,0,.25,1) both; }
+@utility spot-pop { animation:spot-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+@utility card-pop { transform-origin:left bottom; animation:card-pop .45s cubic-bezier(.2,1.2,.4,1) both; }
+@utility room-fill { transform:scaleX(0); animation:room-fill linear forwards; }
+/* CSS "cover": the box keeps the photo's ratio, fills the frame, and is anchored like object-position (phone / desktop). */
+@utility room-cover { left:var(--mx,50%); top:var(--my,50%); translate:calc(var(--mx,50%) * -1) calc(var(--my,50%) * -1); @media (width >= 48rem) { left:var(--px,50%); top:var(--py,50%); translate:calc(var(--px,50%) * -1) calc(var(--py,50%) * -1); } }
+@keyframes viewer-land { from { opacity:0; transform:perspective(1800px) rotateX(16deg) translateY(70px) scale(.9); } to { opacity:1; transform:none; } }
+@keyframes scene-in-right { from { transform:translateX(35%) scale(1.06); filter:blur(28px); opacity:0; } to { transform:none; filter:none; opacity:1; } }
+@keyframes scene-in-left { from { transform:translateX(-35%) scale(1.06); filter:blur(28px); opacity:0; } to { transform:none; filter:none; opacity:1; } }
+@keyframes scene-out-left { to { transform:translateX(-35%) scale(1.06); filter:blur(28px); opacity:0; } }
+@keyframes scene-out-right { to { transform:translateX(35%) scale(1.06); filter:blur(28px); opacity:0; } }
+@keyframes spot-pop { from { opacity:0; transform:translate(-50%,-50%) scale(0); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+@keyframes card-pop { from { opacity:0; transform:translateY(10px) scale(.92); } to { opacity:1; transform:none; } }
+@keyframes room-fill { to { transform:scaleX(1); } }
+/* Room Viewer still rooms: an 8 s eased push-in done on the GPU (sub-pixel smooth, full photo quality, nothing to download). */
+@utility room-push { animation:room-push 8s cubic-bezier(.45,0,.55,1) forwards; will-change:transform; backface-visibility:hidden; }
+@keyframes room-push { from { transform:scale(1) translateZ(0); } to { transform:scale(1.1) translateZ(0); } }
+
 /* Overscroll / gaps take the concept's ground colour. */
 body:has(main.exp-architectural) { background-color: var(--brand-ivory); }
 body:has(main.exp-cinematic) { background-color: var(--brand-espresso-night); }
 body:has(main.exp-editorial) { background-color: var(--brand-ivory-bright); }
 body:has(main.exp-immersive) { background-color: var(--brand-limestone); }
 body:has(main.exp-showroom) { background-color: var(--brand-ivory-bright); }
+body:has(main.exp-viewer) { background-color: var(--brand-ivory); }
 
 .exp-architectural { --em-style: normal; }
 .exp-architectural:not(.dark) { --em-color: var(--brand-taupe); }
@@ -344,6 +376,7 @@ body:has(main.exp-showroom) { background-color: var(--brand-ivory-bright); }
 .exp-editorial:not(.dark) { --page: var(--brand-ivory-bright); }
 .exp-immersive:not(.dark) { --page: var(--brand-limestone); }
 .exp-showroom:not(.dark) { --page: var(--brand-ivory-bright); }
+.exp-viewer:not(.dark) { --page: var(--brand-ivory); }
 /* Tinted band (bg-card, incl. dark islands on a light page) that fades in from and out to the page. */
 /* Stops follow an ease-in-out curve so the ramp has no visible start/end line. */
 @utility blend-y { background: linear-gradient(in oklab to bottom, var(--page) 0, color-mix(in oklab, var(--page) 85%, var(--card)) calc(var(--blend) * .25), color-mix(in oklab, var(--page) 50%, var(--card)) calc(var(--blend) * .5), color-mix(in oklab, var(--page) 15%, var(--card)) calc(var(--blend) * .75), var(--card) var(--blend), var(--card) calc(100% - var(--blend)), color-mix(in oklab, var(--page) 15%, var(--card)) calc(100% - var(--blend) * .75), color-mix(in oklab, var(--page) 50%, var(--card)) calc(100% - var(--blend) * .5), color-mix(in oklab, var(--page) 85%, var(--card)) calc(100% - var(--blend) * .25), var(--page) 100%); }

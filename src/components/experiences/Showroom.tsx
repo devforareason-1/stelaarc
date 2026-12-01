@@ -8,6 +8,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import hero from "@/assets/hero.jpg";
+// Half-speed, motion-interpolated (48 fps) cut of hero-film.mp4 with a crossfaded, seamless loop.
+import heroFilm from "@/assets/hero-film-slow.mp4";
 import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, jump } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, Pillars, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { prefersReducedMotion } from "@/hooks/use-experience";
@@ -17,19 +19,16 @@ import { pad } from "./primitives";
 const wrap = "px-5 md:px-12";
 const tag = "text-[10px] uppercase tracking-[0.32em] text-exp-accent font-medium";
 
-/* Spec callouts on the steel side — every line is from content.ts. */
-const callouts = [
-  { x: 72, y: 24, t: trustBar[1] },
-  { x: 60, y: 52, t: kitchenCollections[0]!.specs[1]![1] },
-  { x: 80, y: 76, t: trustBar[4] },
-];
 
 /* ── Hero: X-ray split ──────────────────────────────────────────────────────── */
 export function ShowroomHero() {
   const section = useRef<HTMLElement>(null);
   const finish = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLDivElement>(null);
-  const s = useRef({ target: 50, cur: 100, dragging: false, intro: true });
+  /** The film plays on both sides: `film` (finish, the master clock) and `steelFilm` (follows it). */
+  const film = useRef<HTMLVideoElement>(null);
+  const steelFilm = useRef<HTMLVideoElement>(null);
+  const s = useRef({ target: 50, cur: 0, dragging: false, intro: true });
   const [value, setValue] = useState(50);
 
   useEffect(() => {
@@ -37,25 +36,36 @@ export function ShowroomHero() {
     const still = prefersReducedMotion();
     const st = s.current;
     if (still) { st.cur = st.target = 50; st.intro = false; }
+    const vids = [film.current, steelFilm.current].filter((v): v is HTMLVideoElement => !!v);
+    const play = () => { if (!still) vids.forEach((v) => { void v.play().catch(() => { /* autoplay blocked: poster stays */ }); }); };
+    const pause = () => vids.forEach((v) => v.pause());
+    if (still) pause(); else play();
     let raf = 0, visible = true;
     const t0 = performance.now();
     const paint = () => {
       const v = st.cur.toFixed(2);
-      if (finish.current) finish.current.style.clipPath = `inset(0 ${(100 - st.cur).toFixed(2)}% 0 0)`;
+      // Finish shows to the right of the handle; dragging right uncovers more steel.
+      if (finish.current) finish.current.style.clipPath = `inset(0 0 0 ${v}%)`;
       if (handle.current) handle.current.style.left = `${v}%`;
     };
     const tick = (t: number) => {
       if (st.intro) {
-        // Opening sweep: finish → mostly steel → settle in the middle, so the trick explains itself.
+        // Opening sweep, left → right: all finish → mostly steel → settle, so the trick explains itself.
         const k = Math.min(1, (t - t0 - 900) / 2600);
-        if (k > 0) st.target = k < 0.5 ? 100 - (k / 0.5) * 72 : 28 + ((k - 0.5) / 0.5) * 30;
+        if (k > 0) st.target = k < 0.5 ? (k / 0.5) * 72 : 72 - ((k - 0.5) / 0.5) * 30;
         if (k >= 1) st.intro = false;
       }
       st.cur += (st.target - st.cur) * (st.dragging ? 0.35 : 0.09);
       paint();
+      // Keep the steel copy of the film on the same frame as the finish copy.
+      const a = film.current, b = steelFilm.current;
+      if (a && b && Math.abs(a.currentTime - b.currentTime) > 0.12) b.currentTime = a.currentTime;
       raf = visible ? requestAnimationFrame(tick) : 0;
     };
-    const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); });
+    const io = new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      if (visible) { play(); if (!raf && !still) raf = requestAnimationFrame(tick); } else pause();
+    });
     io.observe(el);
     if (still) paint(); else raf = requestAnimationFrame(tick);
 
@@ -69,13 +79,16 @@ export function ShowroomHero() {
     const down = (e: PointerEvent) => { if ((e.target as Element).closest("a,button")) return; st.dragging = true; at(e.clientX); };
     const up = () => { if (st.dragging) { st.dragging = false; setValue(Math.round(st.target)); } };
     const leave = (e: PointerEvent) => { if (e.pointerType === "mouse") setValue(Math.round(st.target)); };
+    // Browsers pause muted video in background tabs; resume when the visitor comes back.
+    const onVis = () => { if (!document.hidden && visible) play(); };
+    document.addEventListener("visibilitychange", onVis);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointerleave", leave);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
     return () => {
-      cancelAnimationFrame(raf); io.disconnect();
+      cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener("visibilitychange", onVis);
       el.removeEventListener("pointermove", move); el.removeEventListener("pointerdown", down); el.removeEventListener("pointerleave", leave);
       window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
     };
@@ -95,32 +108,30 @@ export function ShowroomHero() {
     <section ref={section} className="dark relative h-[100svh] min-h-[660px] overflow-hidden bg-background text-foreground select-none [touch-action:pan-y] cursor-ew-resize">
       {/* Steel side (underneath): the same room as a blueprint of the frame. */}
       <div aria-hidden className="absolute inset-0">
-        <img src={hero} alt="" className="absolute inset-0 h-full w-full object-cover [filter:grayscale(1)_contrast(1.6)_brightness(1.25)]" />
+        <video ref={steelFilm} src={heroFilm} poster={hero} muted loop playsInline autoPlay preload="auto" tabIndex={-1}
+          className="absolute inset-0 h-full w-full object-cover [filter:grayscale(1)_contrast(1.6)_brightness(1.25)]" />
         {/* Brushed-steel sheen: fine vertical grain + a cool diagonal highlight. */}
         <div className="absolute inset-0 opacity-50 mix-blend-overlay [background:repeating-linear-gradient(90deg,rgba(255,255,255,.18)_0_1px,transparent_1px_3px),linear-gradient(115deg,transparent_20%,rgba(255,255,255,.55)_45%,transparent_70%)]" />
         <div className="absolute inset-0 mix-blend-screen [background:linear-gradient(160deg,color-mix(in_oklab,var(--brand-limestone)_45%,transparent),color-mix(in_oklab,var(--brand-taupe-light)_20%,transparent))]" />
-        <div className="absolute inset-0 opacity-45 [background-image:linear-gradient(var(--brand-champagne)_1px,transparent_1px),linear-gradient(90deg,var(--brand-champagne)_1px,transparent_1px)] [background-size:64px_64px]" />
-        {callouts.map((c) => (
-          <div key={c.t} className="absolute hidden sm:flex items-center gap-3" style={{ left: `${c.x}%`, top: `${c.y}%` }}>
-            <span className="relative grid h-4 w-4 place-items-center"><span className="absolute h-4 w-4 rounded-full bg-detail/40 animate-ping" /><span className="h-2 w-2 rounded-full bg-detail" /></span>
-            <span className="h-px w-8 bg-detail" />
-            <span className="max-w-[15rem] rounded-md bg-background/80 px-3 py-2 text-[11px] leading-snug tracking-wide text-foreground/90 backdrop-blur">{c.t}</span>
-          </div>
-        ))}
-        <span className="absolute right-5 md:right-12 top-28 rounded-full border border-detail/60 bg-background/60 px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-detail backdrop-blur">{materialStory.title}</span>
+        <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(var(--brand-champagne)_1px,transparent_1px),linear-gradient(90deg,var(--brand-champagne)_1px,transparent_1px)] [background-size:64px_64px]" />
       </div>
 
-      {/* Finish side (on top), clipped to the left of the handle. */}
-      <div ref={finish} className="absolute inset-0 will-change-[clip-path]" style={{ clipPath: "inset(0 0% 0 0)" }}>
-        <img src={hero} alt="A STELAARC steel kitchen with a stone-finished island" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-        <span aria-hidden className="absolute left-5 md:left-12 top-28 rounded-full bg-foreground/90 px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-background">{materialStory.accent}</span>
+      {/* Finish side (on top), clipped to the right of the handle. */}
+      <div ref={finish} className="absolute inset-0 will-change-[clip-path]" style={{ clipPath: "inset(0 0 0 0%)" }}>
+        <video ref={film} src={heroFilm} poster={hero} muted loop playsInline autoPlay preload="auto" aria-label="A slow walk through a STELAARC steel kitchen with a stone-finished island"
+          className="absolute inset-0 h-full w-full object-cover" />
       </div>
 
-      {/* Handle */}
-      <div ref={handle} className="absolute inset-y-0 z-10 w-0" style={{ left: "100%" }}>
+      {/* Quiet ground behind the headline so type stays crisp over the bright steel side. */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/80 via-background/30 to-transparent" />
+
+      {/* Handle, with two small labels that travel with it. */}
+      <div ref={handle} className="absolute inset-y-0 z-10 w-0" style={{ left: "0%" }}>
         <span className="absolute inset-y-0 -left-px w-[2px] bg-foreground/90 shadow-[0_0_24px_rgba(0,0,0,.5)]" />
+        <span aria-hidden className="absolute top-[24%] right-11 mt-[1.6rem] whitespace-nowrap text-[10px] uppercase tracking-[0.4em] text-foreground/80">Steel</span>
+        <span aria-hidden className="absolute top-[24%] left-11 mt-[1.6rem] whitespace-nowrap text-[10px] uppercase tracking-[0.4em] text-foreground/80">Finish</span>
         <div role="slider" tabIndex={0} aria-label="Peel back the finish to see the steel frame" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} onKeyDown={onKey}
-          className="absolute top-[42%] left-0 -translate-x-1/2 grid h-16 w-16 place-items-center rounded-full bg-foreground text-background shadow-[0_18px_40px_-10px_rgba(0,0,0,.6)] cursor-grab active:cursor-grabbing">
+          className="absolute top-[24%] left-0 -translate-x-1/2 grid h-16 w-16 place-items-center rounded-full bg-foreground text-background shadow-[0_18px_40px_-10px_rgba(0,0,0,.6)] cursor-grab active:cursor-grabbing">
           <span aria-hidden className="text-lg tracking-tighter">‹ ›</span>
         </div>
       </div>

@@ -13,6 +13,7 @@ import { prefersReducedMotion } from "@/hooks/use-experience";
 import { heroCopy } from "@/lib/content";
 import type { ExperienceId } from "@/lib/experiences";
 import { ShowroomHero } from "@/components/experiences/Showroom";
+import { ViewerHero } from "@/components/experiences/Viewer";
 
 /* ── 02 · Film (original main hero) ─────────────────────────────────────────── */
 export function FilmHero() {
@@ -237,4 +238,5 @@ export const heroByExperience: Record<ExperienceId, () => React.JSX.Element> = {
   editorial: WindowHero,
   immersive: LightHero,
   showroom: ShowroomHero,
+  viewer: ViewerHero,
 };
