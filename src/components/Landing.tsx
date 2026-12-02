@@ -17,7 +17,8 @@ export function Landing({ experience, preview }: { experience: ExperienceId; pre
   return (
     <main data-experience={experience} data-preview={preview} className={`overflow-x-clip ${full ? `${config.className} bg-background text-foreground` : ""}`}>
       <Hero key={experience} />
-      <Seam />
+      {/* The seam fades a dark hero into the page; a light hero already sits on the page colour. */}
+      {config.heroTone !== "light" && <Seam />}
       <Body key={`${experience}-${preview}`} />
     </main>
   );

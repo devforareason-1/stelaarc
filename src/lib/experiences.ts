@@ -1,8 +1,8 @@
 /**
- * Central registry for the six landing-page concepts shown in the client demo.
+ * Central registry for the seven landing-page concepts shown in the client demo.
  * Visual tokens live in styles.css under `.exp-<id>`; this file holds identity + behaviour.
  */
-export const experienceIds = ["architectural", "cinematic", "editorial", "immersive", "showroom", "viewer"] as const;
+export const experienceIds = ["architectural", "cinematic", "editorial", "immersive", "showroom", "viewer", "atelier"] as const;
 export type ExperienceId = (typeof experienceIds)[number];
 
 export const previewModes = ["full", "hero"] as const;
@@ -20,6 +20,8 @@ export interface ExperienceConfig {
   /** Overall page tone — decides logo colour and whether the header goes dark over the hero. */
   tone: "light" | "dark";
   nav: NavStyle;
+  /** Hero ground. Defaults to dark; a light hero keeps the header on the concept's own light palette. */
+  heroTone?: "light" | "dark";
   className: `exp-${ExperienceId}`;
 }
 
@@ -30,6 +32,7 @@ export const experiences: Record<ExperienceId, ExperienceConfig> = {
   immersive: { id: "immersive", index: "04", label: "Immersive", hero: "Light Study", mood: "Tactile & material", tone: "light", nav: "floating", className: "exp-immersive" },
   showroom: { id: "showroom", index: "05", label: "Showroom", hero: "Steel X-ray", mood: "Customer-first & interactive", tone: "light", nav: "minimal", className: "exp-showroom" },
   viewer: { id: "viewer", index: "06", label: "Room Viewer", hero: "Room Viewer", mood: "Explore the room", tone: "light", nav: "floating", className: "exp-viewer" },
+  atelier: { id: "atelier", index: "07", label: "Warm Atelier", hero: "Atelier", mood: "Warm & welcoming", tone: "light", heroTone: "light", nav: "minimal", className: "exp-atelier" },
 };
 
 export const experienceList = experienceIds.map((id) => experiences[id]);

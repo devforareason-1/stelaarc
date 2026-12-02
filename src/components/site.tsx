@@ -130,7 +130,7 @@ export function SiteHeader() {
   const overHero = path === "/" && !scrolled && !open;
   if (full) return <ExperienceHeader config={config} overHero={overHero} scrolled={scrolled} open={open} toggle={() => setOpen(!open)} />;
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${overHero ? "dark bg-transparent" : open ? "bg-background border-b border-steel/15" : "bg-background/85 backdrop-blur-xl border-b border-steel/15"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${overHero ? (config.heroTone === "light" ? `${config.className} bg-transparent text-foreground` : "dark bg-transparent") : open ? "bg-background border-b border-steel/15" : "bg-background/85 backdrop-blur-xl border-b border-steel/15"}`}>
       <div className={`flex items-center justify-between px-6 md:px-12 transition-all duration-700 ${scrolled ? "py-4" : "py-6"}`}>
         <Logo />
         <nav className="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-[0.3em] text-foreground/75">
@@ -155,7 +155,7 @@ function ExperienceHeader({ config, overHero, scrolled, open, toggle }: { config
   const nav = config.nav;
   const solid = !overHero;
   // Light concepts flip to the dark palette while transparent over the (always dark) hero.
-  const tone = overHero && config.tone === "light" ? "dark" : "";
+  const tone = overHero && config.tone === "light" && config.heroTone !== "light" ? "dark" : "";
   const skin = open ? (nav === "floating" ? "rounded-[28px] border border-foreground/15 bg-background" : "bg-background border-b border-foreground/10") : {
     minimal: solid ? "bg-background/92 backdrop-blur-md border-b border-foreground/10" : "bg-transparent border-b border-foreground/10",
     cinematic: solid ? "bg-background/80 backdrop-blur-xl border-b border-steel/15" : "bg-transparent",

@@ -15,7 +15,7 @@ No Lovable dependency or hosting: all media (photos, `hero-film.mp4`) is local i
 - Lint: the codebase is intentionally not Prettier-formatted; check real issues with `npx eslint src --rule "prettier/prettier: off"`.
 
 ## Concept showcase (landing page "/")
-Six art directions (01–04 grown from the original heroes, 05 customer-first, 06 modelled on an interactive room-viewer reference video):
+Seven art directions (01–04 grown from the original heroes, 05 customer-first, 06 modelled on an interactive room-viewer reference video, 07 from the client's warm brand-identity board):
 
 | id | label | hero (`src/components/heroes.tsx`) | tone |
 |---|---|---|---|
@@ -25,13 +25,14 @@ Six art directions (01–04 grown from the original heroes, 05 customer-first, 0
 | immersive (default — picked as the strongest) | 04 Immersive | LightHero (was /variant-c) | Warm Material Elegance (light tone): limestone + sand, photos in espresso `.dark` frames |
 | showroom | 05 Showroom | ShowroomHero (`experiences/Showroom.tsx`) | Customer-first (light): X-ray hero — drag to peel the finish back to the steel frame; look-first collection picker → pre-filled enquiry; big "Up to 10 years vs 25+ years" proof card; 4-step how-it-works |
 | viewer | 06 Room Viewer | ViewerHero (`experiences/Viewer.tsx`) | Calm, image-first (light page, dark hero): one framed room over its blurred copy; rooms auto-advance with a motion-blur swipe (thin progress lines, paused while a card is open); 1–2 dots per room, placed in photo coordinates via `room-cover`, open a card with one WhatsApp enquiry button |
+| atelier | 07 Warm Atelier | AtelierHero (`experiences/Atelier.tsx`) | Warm & welcoming, the only LIGHT hero (`heroTone: "light"`: no dark seam, header keeps the concept palette): the five brand colours as-is; swaying leaf shadows, champagne ribbons that drift on scroll and catch a pointer-following light; photos warm-graded (`atelier-warm`) and revealed with a rising arch (`arch-wipe`); kitchen cards led by CSS finish textures (photos are repeated crops until real collection photography exists); finishes as a sample board; one Espresso band (Craft) |
 
 - URL is the single source of truth: `/?experience=<id>&preview=full|hero` (`validateSearch` in `src/routes/index.tsx`; defaults immersive/full). Always resolve via `resolveExperience()` — TanStack merges raw root search into child routes, so `useSearch()` can carry invalid values.
 - `/variant-a|b|c` redirect to the matching concept in hero mode.
 - `preview=hero` → concept hero + baseline `HomeSections` + baseline header/footer (respects the user light/dark toggle). `preview=full` → concept tokens + its own sections, header style and footer.
 - Registry/identity: `src/lib/experiences.ts`. Palettes/fonts/button shape: `.exp-<id>` blocks in `src/styles.css` (palette only applies where the element is not `.dark`, so light concepts can flip the header dark over the hero).
-- Sections + footers per concept: `src/components/experiences/{Architectural,Cinematic,Editorial,Immersive,Showroom,Viewer}.tsx`; mapping + `ExperienceFooter` in `experiences/index.tsx`; header variants (`ExperienceHeader`, keyed by `config.nav`) in `src/components/site.tsx`. Header/footer read the concept from the URL via `useExperience()`.
-- Demo toolbar: `src/components/demo/ExperienceSwitcher.tsx` (only on "/"). Keys: 1–6 concept, M hero/full, H hide/show.
+- Sections + footers per concept: `src/components/experiences/{Architectural,Cinematic,Editorial,Immersive,Showroom,Viewer,Atelier}.tsx`; mapping + `ExperienceFooter` in `experiences/index.tsx`; header variants (`ExperienceHeader`, keyed by `config.nav`) in `src/components/site.tsx`. Header/footer read the concept from the URL via `useExperience()`.
+- Demo toolbar: `src/components/demo/ExperienceSwitcher.tsx` (only on "/"). Keys: 1–7 concept, M hero/full, H hide/show.
 - Shared factual copy lives in `src/lib/content.ts` — never invent facts, stats, testimonials or projects. It follows the client's Website Copy Deck v1.0; deck lines marked `[CONFIRM]` with no wording are left out until answered.
 - Homepage sections from the deck (trust bar, pillars, steel vs wood, finishes, advantage, FAQ, brochure) are shared components in `src/components/home/blocks.tsx`; each concept keeps its own material intro, collections showcase, craft and closing CTA.
 - Pages: `/studio`, `/why-steel`, `/collections` (→ `/collections/kitchens`), `/collections/wardrobes`, `/collections/vanities-credenzas`, `/craft`, `/enquire` (`?interest=&collection=` prefill). `/spaces` redirects to kitchens.
