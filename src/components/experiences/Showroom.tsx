@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import hero from "@/assets/hero.jpg";
 // Half-speed, motion-interpolated (48 fps) cut of hero-film.mp4 with a crossfaded, seamless loop.
 import heroFilm from "@/assets/hero-film-slow.mp4";
-import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, jump } from "@/components/site";
+import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, Pillars, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { prefersReducedMotion } from "@/hooks/use-experience";
 import { closingCta, collectionFilters, factoryStory, heroCopy, kitchenCollections, kitchensSection, materialStory, processSteps, steelVsWood, trustBar } from "@/lib/content";
@@ -148,8 +148,8 @@ export function ShowroomHero() {
         <div className="mt-7 flex flex-col md:flex-row md:items-end md:justify-between gap-7">
           <p className="rise max-w-lg text-base md:text-lg font-light leading-relaxed text-foreground/80" style={{ animationDelay: "900ms" }}>{heroCopy.intro}</p>
           <div className="rise flex flex-wrap gap-3" style={{ animationDelay: "1100ms" }}>
-            <a href="#collections" className="btn-primary">Find your look <span aria-hidden>↓</span></a>
-            <Link {...jump("enquire")} className="btn-ghost">{heroCopy.secondary}</Link>
+            <a href="#pick" className="btn-primary">Find your look <span aria-hidden>↓</span></a>
+            <Link to="/enquire" className="btn-ghost">{heroCopy.secondary}</Link>
           </div>
         </div>
         <p className="rise mt-8 hidden md:flex items-center gap-3 text-[10px] uppercase tracking-[0.35em] text-steel" style={{ animationDelay: "1500ms" }}>
@@ -169,7 +169,7 @@ function Picker() {
   const n = kitchenCollections.indexOf(active) + 1;
   const pill = (on: boolean) => `rounded-full px-4 py-2.5 text-[13px] transition-all duration-300 ${on ? "bg-foreground text-background shadow-[0_10px_24px_-12px_var(--shadow)]" : "bg-card/70 text-foreground/80 hover:bg-card"}`;
   return (
-    <section id="collections" aria-labelledby="sr-pick" className={`${wrap} scroll-mt-24 py-24 md:py-32`}>
+    <section id="pick" aria-labelledby="sr-pick" className={`${wrap} scroll-mt-24 py-24 md:py-32`}>
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
           <Reveal><p className={tag}>{kitchensSection.eyebrow}</p></Reveal>
@@ -217,8 +217,8 @@ function Picker() {
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link {...jump("enquire")} className="btn-primary">Enquire about {active.name} <span aria-hidden>→</span></Link>
-            <Link {...jump("collections")} className="btn-ghost">See details</Link>
+            <Link to="/enquire" search={{ interest: "Modular Kitchen", collection: active.name }} className="btn-primary">Enquire about {active.name} <span aria-hidden>→</span></Link>
+            <Link to="/collections/kitchens" hash={active.slug} className="btn-ghost">See details</Link>
           </div>
         </div>
       </div>
@@ -256,7 +256,7 @@ function Proof() {
 /* ── How it works: four plain steps ─────────────────────────────────────────── */
 function Steps() {
   return (
-    <section id="craft" aria-labelledby="sr-steps" className={`${wrap} py-24 md:py-32`}>
+    <section aria-labelledby="sr-steps" className={`${wrap} py-24 md:py-32`}>
       <Reveal><p className={tag}>{factoryStory.eyebrow}</p></Reveal>
       <Reveal delay={80}><h2 id="sr-steps" className="font-exp mt-5 text-4xl md:text-6xl font-light leading-[1]">{factoryStory.title} <span className="em-accent">{factoryStory.accent}</span></h2></Reveal>
       <ol className="relative mt-14 grid gap-5 md:grid-cols-4">
@@ -271,7 +271,7 @@ function Steps() {
           </Reveal>
         ))}
       </ol>
-      <Reveal><Link {...jump("craft")} className="btn-ghost mt-10">{factoryStory.cta} <span aria-hidden className="ml-3">→</span></Link></Reveal>
+      <Reveal><Link to="/craft" className="btn-ghost mt-10">{factoryStory.cta} <span aria-hidden className="ml-3">→</span></Link></Reveal>
     </section>
   );
 }
@@ -290,7 +290,7 @@ export function ShowroomSections() {
       <Advantage />
       <Faq />
       <Brochure />
-      <section id="enquire" aria-labelledby="sr-cta" className={`${wrap} pb-24 md:pb-32`}>
+      <section aria-labelledby="sr-cta" className={`${wrap} pb-24 md:pb-32`}>
         <div className="relative overflow-hidden rounded-[28px] bg-foreground px-6 py-16 md:px-16 md:py-24 text-center text-background">
           <p className="text-[10px] uppercase tracking-[0.32em] opacity-70">{closingCta.eyebrow}</p>
           <h2 id="sr-cta" className="font-exp mx-auto mt-6 max-w-3xl text-5xl md:text-7xl font-light leading-[0.95]">{closingCta.title} <span className="italic">{closingCta.accent}</span></h2>
@@ -304,7 +304,7 @@ export function ShowroomSections() {
 
 export function ShowroomFooter() {
   return (
-    <footer id="studio" className={`exp-showroom bg-background text-foreground ${wrap} pt-16 pb-10 border-t border-foreground/10`}>
+    <footer className={`exp-showroom bg-background text-foreground ${wrap} pt-16 pb-10 border-t border-foreground/10`}>
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
         <FullLogo tone="light" className="h-16 w-auto" />
         <FooterLine className="font-exp text-3xl md:text-5xl font-light leading-none" />

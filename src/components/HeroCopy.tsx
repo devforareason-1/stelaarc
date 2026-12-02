@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { jump } from "@/components/site";
 import { heroCopy } from "@/lib/content";
 
 export function Ctas({ center = false }: { center?: boolean }) {
   return (
     <div className={`rise flex flex-wrap gap-4 ${center ? "justify-center" : ""}`} style={{ animationDelay: "1900ms" }}>
-      <Link {...jump("collections")} className="btn-primary">{heroCopy.primary} <span aria-hidden>→</span></Link>
-      <Link {...jump("enquire")} className="btn-ghost">{heroCopy.secondary}</Link>
+      <Link to="/collections" className="btn-primary">{heroCopy.primary} <span aria-hidden>→</span></Link>
+      <Link to="/enquire" className="btn-ghost">{heroCopy.secondary}</Link>
     </div>
   );
 }

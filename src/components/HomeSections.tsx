@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import factory from "@/assets/factory.jpg";
-import { CtaBand, Reveal, jump } from "@/components/site";
+import { CtaBand, Reveal } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, KitchenCollections, MaterialSection, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { factoryStory, processSteps } from "@/lib/content";
 
@@ -26,14 +26,14 @@ export function HomeSections() {
 /** 1.9 Craft — dark island with the four process steps. */
 export function CraftSection() {
   return (
-    <section id="craft" aria-labelledby="craft-h" className="dark relative blend-y text-foreground py-28 md:py-40 px-6 md:px-12 overflow-hidden">
+    <section aria-labelledby="craft-h" className="dark relative blend-y text-foreground py-28 md:py-40 px-6 md:px-12 overflow-hidden">
       <div className="grid md:grid-cols-12 gap-12 items-center">
         <div className="md:col-span-6 overflow-hidden aspect-[5/4]"><img src={factory} alt="Precision steel fabrication in the STELAARC factory" loading="lazy" width={1280} height={1024} className="h-full w-full object-cover" /></div>
         <div className="md:col-span-6">
           <Reveal><p className="eyebrow">{factoryStory.eyebrow}</p></Reveal>
           <Reveal delay={100}><h2 id="craft-h" className="font-display mt-8 text-4xl md:text-6xl leading-[1.05]">{factoryStory.title} <span className="em-accent">{factoryStory.accent}</span></h2></Reveal>
           <Reveal delay={200}><p className="mt-8 text-lg font-light text-foreground/70 leading-relaxed">{factoryStory.text}</p></Reveal>
-          <Reveal delay={300}><Link {...jump("craft")} className="mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] link-line">{factoryStory.cta} <span aria-hidden>→</span></Link></Reveal>
+          <Reveal delay={300}><Link to="/craft" className="mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] link-line">{factoryStory.cta} <span aria-hidden>→</span></Link></Reveal>
         </div>
       </div>
       <ProcessGrid className="mt-20 md:mt-28" />

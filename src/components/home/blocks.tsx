@@ -7,7 +7,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Award, Cog, Crosshair, Droplets, Layers, ShieldCheck, Sparkles, VolumeX, type LucideIcon } from "lucide-react";
-import { Reveal, SectionHeading, jump } from "@/components/site";
+import { Reveal, SectionHeading } from "@/components/site";
 import {
   advantage, beyondKitchen, brochure, faq, finishes, kitchenCollections, kitchensSection, materialStory, pillars,
   steelVsWood, trustBar, whatsappLink, type AdvantageIcon, type Collection,
@@ -57,7 +57,7 @@ export function MaterialSection() {
         <SectionHeading eyebrow={materialStory.eyebrow} lead={materialStory.title} accent={materialStory.accent} id="material-h" className="md:col-span-6" size="text-4xl md:text-7xl" />
         <div className="md:col-span-5 md:col-start-8 md:pt-16">
           <Reveal delay={150}><p className="text-lg font-light leading-relaxed text-foreground/75">{materialStory.text}</p></Reveal>
-          <Reveal delay={220}><Link {...jump("steel")} className={`${linkCta} mt-10`}>{materialStory.cta} <span aria-hidden>→</span></Link></Reveal>
+          <Reveal delay={220}><Link to="/why-steel" className={`${linkCta} mt-10`}>{materialStory.cta} <span aria-hidden>→</span></Link></Reveal>
         </div>
       </div>
       <Pillars className="mt-16 md:mt-24" />
@@ -103,12 +103,12 @@ export function ComparisonTable({ className = "" }: { className?: string }) {
 
 export function SteelVsWood() {
   return (
-    <section id="steel" aria-labelledby="svw-h" className={`blend-y ${wrap} py-28 md:py-40`}>
+    <section aria-labelledby="svw-h" className={`blend-y ${wrap} py-28 md:py-40`}>
       <div className="grid md:grid-cols-12 gap-12">
         <div className="md:col-span-5">
           <SectionHeading eyebrow={steelVsWood.eyebrow} lead={steelVsWood.title} accent={steelVsWood.accent} id="svw-h" size="text-4xl md:text-6xl" />
           <Reveal delay={150}><p className="mt-8 max-w-md text-lg font-light leading-relaxed text-foreground/70">{steelVsWood.text}</p></Reveal>
-          <Reveal delay={220}><Link {...jump("steel")} className={`${linkCta} mt-10`}>{steelVsWood.cta} <span aria-hidden>→</span></Link></Reveal>
+          <Reveal delay={220}><Link to="/why-steel" className={`${linkCta} mt-10`}>{steelVsWood.cta} <span aria-hidden>→</span></Link></Reveal>
         </div>
         <Reveal delay={120} className="md:col-span-7"><ComparisonTable /></Reveal>
       </div>
@@ -119,7 +119,7 @@ export function SteelVsWood() {
 /* ── 1.5 Kitchen collections: card grid (concepts may use their own showcase instead) ── */
 export function CollectionCard({ c, i, className = "" }: { c: Collection; i: number; className?: string }) {
   return (
-    <Link {...jump("collections")} className={`group block ${className}`}>
+    <Link to="/collections/kitchens" hash={c.slug} className={`group block ${className}`}>
       <div className="relative aspect-[4/5] overflow-hidden bg-card">
         <img src={c.image} alt={`${c.name} kitchen collection (illustrative)`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }}
           className="absolute inset-0 h-full w-full object-cover scale-[1.35] transition-transform duration-[1800ms] ease-out group-hover:scale-[1.42]" />
@@ -138,7 +138,7 @@ export function CollectionCard({ c, i, className = "" }: { c: Collection; i: num
 
 export function KitchenCollections() {
   return (
-    <section id="collections" aria-labelledby="kc-h" className={`${wrap} py-24 md:py-36`}>
+    <section aria-labelledby="kc-h" className={`${wrap} py-24 md:py-36`}>
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
         <SectionHeading eyebrow={kitchensSection.eyebrow} lead={kitchensSection.title} accent={kitchensSection.accent} id="kc-h" size="text-4xl md:text-6xl" />
         <Reveal delay={150}><p className="max-w-sm text-base font-light leading-relaxed text-foreground/70">{kitchensSection.text}</p></Reveal>
@@ -146,7 +146,7 @@ export function KitchenCollections() {
       <div className="mt-14 md:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14">
         {kitchenCollections.map((c, i) => <Reveal key={c.slug} delay={(i % 4) * 80}><CollectionCard c={c} i={i} /></Reveal>)}
         <Reveal delay={240} className="flex items-center justify-center border border-foreground/15 p-10 aspect-[4/5] sm:aspect-auto">
-          <Link {...jump("collections")} className="btn-primary">{kitchensSection.cta} <span aria-hidden>→</span></Link>
+          <Link to="/collections/kitchens" className="btn-primary">{kitchensSection.cta} <span aria-hidden>→</span></Link>
         </Reveal>
       </div>
     </section>
@@ -156,25 +156,26 @@ export function KitchenCollections() {
 /* ── 1.6 Wardrobes, vanities & credenzas ── */
 export function BeyondKitchen() {
   return (
-    <section id="more" aria-labelledby="bk-h" className={`${wrap} py-24 md:py-36`}>
+    <section aria-labelledby="bk-h" className={`${wrap} py-24 md:py-36`}>
       <SectionHeading eyebrow={beyondKitchen.eyebrow} lead={beyondKitchen.title} accent={beyondKitchen.accent} id="bk-h" size="text-4xl md:text-6xl" />
       <div className="mt-14 md:mt-20 grid md:grid-cols-3 gap-10 md:gap-6">
         {beyondKitchen.cards.map((c, i) => (
           <Reveal key={c.name} delay={i * 100}>
-            <div className="group">
+            <Link to={c.to} {...("hash" in c ? { hash: c.hash } : {})} className="group block">
               <div className="aspect-[4/5] overflow-hidden bg-card">
                 <img src={c.image} alt={`${c.name} (illustrative)`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-105" />
               </div>
               <h3 className="font-exp mt-6 text-3xl font-light">{c.name}</h3>
               <p className="mt-3 max-w-sm text-[15px] font-light leading-relaxed text-foreground/70">{c.text}</p>
-            </div>
+              <span className={`${linkCta} mt-6`}>{c.link} <span aria-hidden>→</span></span>
+            </Link>
           </Reveal>
         ))}
       </div>
       <Reveal>
         <p className="mt-16 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-4 border-y border-foreground/15 py-6 text-[15px] font-light text-foreground/75">
           <span>{beyondKitchen.strip}</span>
-          <Link {...jump("enquire")} className={`${linkCta} sm:ml-auto text-foreground`}>{beyondKitchen.stripCta} <span aria-hidden>→</span></Link>
+          <Link to="/enquire" className={`${linkCta} sm:ml-auto text-foreground`}>{beyondKitchen.stripCta} <span aria-hidden>→</span></Link>
         </p>
       </Reveal>
     </section>

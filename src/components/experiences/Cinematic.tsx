@@ -2,7 +2,7 @@
 import { Link } from "@tanstack/react-router";
 import factory from "@/assets/factory.jpg";
 import commercial from "@/assets/commercial.jpg";
-import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, SectionHeading, jump } from "@/components/site";
+import { CtaButtons, FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, SectionHeading } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, Pillars, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { closingCta, factoryStory, kitchenCollections, kitchensSection, materialStory, processSteps } from "@/lib/content";
 import { ClipReveal, Parallax, pad } from "./primitives";
@@ -24,14 +24,14 @@ export function CinematicSections() {
             </h2>
           </Reveal>
           <Reveal delay={200}><p className="mx-auto mt-10 max-w-2xl text-lg font-light leading-relaxed text-foreground/70">{materialStory.text}</p></Reveal>
-          <Reveal delay={260}><Link {...jump("steel")} className="mt-12 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] text-steel-light link-line">{materialStory.cta} <span aria-hidden>→</span></Link></Reveal>
+          <Reveal delay={260}><Link to="/why-steel" className="mt-12 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] text-steel-light link-line">{materialStory.cta} <span aria-hidden>→</span></Link></Reveal>
         </div>
         <Pillars className="mt-20 md:mt-28" />
       </section>
 
       <SteelVsWood />
 
-      <section id="collections" aria-labelledby="cin-kitchens" className="px-6 md:px-12 pt-28 md:pt-40 pb-16 md:pb-24">
+      <section aria-labelledby="cin-kitchens" className="px-6 md:px-12 pt-28 md:pt-40 pb-16 md:pb-24">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <SectionHeading eyebrow={kitchensSection.eyebrow} lead={kitchensSection.title} accent={kitchensSection.accent} id="cin-kitchens" size="text-5xl md:text-7xl" />
           <Reveal delay={150}><p className="max-w-sm text-base font-light leading-relaxed text-foreground/70">{kitchensSection.text}</p></Reveal>
@@ -55,7 +55,7 @@ export function CinematicSections() {
                 <div className="md:col-span-4 md:pb-4">
                   <p className="text-[10px] uppercase tracking-[0.3em] text-steel-light">{c.chip}</p>
                   <p className="mt-4 max-w-sm font-exp text-2xl md:text-3xl font-light italic leading-snug text-foreground/90">{c.short}</p>
-                  <Link {...jump("collections")} className="mt-8 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] link-line">Explore {c.name} <span aria-hidden>→</span></Link>
+                  <Link to="/collections/kitchens" hash={c.slug} className="mt-8 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] link-line">Explore {c.name} <span aria-hidden>→</span></Link>
                 </div>
               </div>
             </div>
@@ -65,7 +65,7 @@ export function CinematicSections() {
 
       <section aria-label="More kitchen collections" className="relative z-10 grid md:grid-cols-3 gap-px bg-steel/15">
         {more.map((c, i) => (
-          <Link key={c.slug} {...jump("collections")} className="group relative block aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-background">
+          <Link key={c.slug} to="/collections/kitchens" hash={c.slug} className="group relative block aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-background">
             <img src={c.image} alt={`${c.name} kitchen collection (illustrative)`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} className="absolute inset-0 h-full w-full object-cover scale-125 brightness-[.55] saturate-[.8] transition-all duration-[1800ms] ease-out group-hover:scale-[1.3] group-hover:brightness-[.8]" />
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
@@ -77,20 +77,20 @@ export function CinematicSections() {
         ))}
       </section>
       <div className="px-6 md:px-12 pt-14 text-center">
-        <Link {...jump("collections")} className="btn-ghost">{kitchensSection.cta} <span aria-hidden className="ml-3">→</span></Link>
+        <Link to="/collections/kitchens" className="btn-ghost">{kitchensSection.cta} <span aria-hidden className="ml-3">→</span></Link>
       </div>
 
       <BeyondKitchen />
       <Finishes />
       <Advantage />
 
-      <section id="craft" aria-labelledby="cin-craft" className="relative blend-y px-6 md:px-12 py-32 md:py-48">
+      <section aria-labelledby="cin-craft" className="relative blend-y px-6 md:px-12 py-32 md:py-48">
         <div className="grid md:grid-cols-12 gap-12 md:gap-16">
           <div className="md:col-span-5 md:sticky md:top-28 self-start">
             <Reveal><p className="eyebrow">{factoryStory.eyebrow}</p></Reveal>
             <Reveal delay={100}><h2 id="cin-craft" className="font-exp mt-8 text-5xl md:text-7xl font-light leading-[1]">{factoryStory.title} <span className="em-accent">{factoryStory.accent}</span></h2></Reveal>
             <Reveal delay={200}><p className="mt-8 max-w-md text-lg font-light leading-relaxed text-foreground/70">{factoryStory.text}</p></Reveal>
-            <Reveal delay={300}><Link {...jump("craft")} className="mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] link-line">{factoryStory.cta} <span aria-hidden>→</span></Link></Reveal>
+            <Reveal delay={300}><Link to="/craft" className="mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] link-line">{factoryStory.cta} <span aria-hidden>→</span></Link></Reveal>
           </div>
           <div className="md:col-span-7">
             <ClipReveal src={factory} alt="Precision steel fabrication in the STELAARC factory" className="aspect-[16/10]" imgClassName="brightness-90" />
@@ -112,7 +112,7 @@ export function CinematicSections() {
       <Faq />
       <Brochure />
 
-      <section id="enquire" aria-labelledby="cin-cta" className="relative min-h-[90svh] flex items-center justify-center overflow-hidden text-center">
+      <section aria-labelledby="cin-cta" className="relative min-h-[90svh] flex items-center justify-center overflow-hidden text-center">
         <Parallax src={commercial} alt="" className="absolute inset-0" drift={70} zoom={1.2} imgClassName="brightness-[.35] saturate-[.7]" />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         <div className="grain absolute inset-0 pointer-events-none" />
@@ -129,7 +129,7 @@ export function CinematicSections() {
 
 export function CinematicFooter() {
   return (
-    <footer id="studio" className="exp-cinematic bg-background text-foreground border-t border-steel/15 px-6 md:px-12 pt-24 pb-10">
+    <footer className="exp-cinematic bg-background text-foreground border-t border-steel/15 px-6 md:px-12 pt-24 pb-10">
       <FooterLine className="font-exp text-4xl md:text-6xl font-light leading-none" />
       <div className="mt-20 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4"><FullLogo tone="dark" className="h-20 w-auto" /></div>

@@ -2,7 +2,7 @@
 import { Link } from "@tanstack/react-router";
 import factory from "@/assets/factory.jpg";
 import vanity from "@/assets/vanity.jpg";
-import { FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal, jump } from "@/components/site";
+import { FooterBottom, FooterColumns, FooterLine, FullLogo, Reveal } from "@/components/site";
 import { Advantage, BeyondKitchen, Brochure, Faq, Finishes, Pillars, SteelVsWood, TrustBar } from "@/components/home/blocks";
 import { closingCta, factoryStory, kitchenCollections, kitchensSection, materialStory, processSteps, studioContact, whatsappLink } from "@/lib/content";
 import { ClipReveal, pad } from "./primitives";
@@ -33,7 +33,7 @@ export function EditorialSections() {
           </Reveal>
           <Reveal delay={150} className="md:col-span-5 md:order-1">
             <p className="text-lg md:text-xl leading-[1.55] first-letter:font-exp first-letter:float-left first-letter:mr-3 first-letter:text-[5.2rem] first-letter:leading-[0.8]">{materialStory.text}</p>
-            <Link {...jump("steel")} className={`${kicker} mt-10 inline-flex items-center gap-3 link-line`}>{materialStory.cta} <span aria-hidden>→</span></Link>
+            <Link to="/why-steel" className={`${kicker} mt-10 inline-flex items-center gap-3 link-line`}>{materialStory.cta} <span aria-hidden>→</span></Link>
           </Reveal>
         </div>
         <Pillars className="mt-20" />
@@ -51,7 +51,7 @@ export function EditorialSections() {
         </div>
       </div>
 
-      <section id="collections" aria-labelledby="ed-kitchens" className={`${wrap} py-20 md:py-32`}>
+      <section aria-labelledby="ed-kitchens" className={`${wrap} py-20 md:py-32`}>
         <p className={kicker}>No. {kitchensSection.eyebrow}</p>
         <div className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2 id="ed-kitchens" className="font-exp text-6xl md:text-[7vw] leading-[0.88] tracking-[-0.03em]">{kitchensSection.title} <em className="text-steel-light">{kitchensSection.accent}</em></h2>
@@ -69,7 +69,7 @@ export function EditorialSections() {
                 <Reveal delay={100}><h3 className="font-exp mt-6 text-5xl md:text-7xl leading-[0.92] tracking-[-0.02em]">{c.name}</h3></Reveal>
                 <Reveal delay={180}><p className="mt-6 max-w-md text-[17px] leading-[1.6] text-foreground/75">{c.short}</p></Reveal>
                 <Reveal delay={200}><p className={`${kicker} mt-4 text-steel`}>{c.chip}</p></Reveal>
-                <Reveal delay={240}><Link {...jump("collections")} className={`${kicker} mt-8 inline-flex items-center gap-3 border-b-2 border-foreground pb-1 hover:text-steel-light hover:border-steel-light transition-colors`}>See {c.name} <span aria-hidden>→</span></Link></Reveal>
+                <Reveal delay={240}><Link to="/collections/kitchens" hash={c.slug} className={`${kicker} mt-8 inline-flex items-center gap-3 border-b-2 border-foreground pb-1 hover:text-steel-light hover:border-steel-light transition-colors`}>See {c.name} <span aria-hidden>→</span></Link></Reveal>
               </div>
             </article>
           );
@@ -80,7 +80,7 @@ export function EditorialSections() {
           <ul className="mt-6">
             {index.map((c, i) => (
               <li key={c.slug}>
-                <Link {...jump("collections")} className="group grid grid-cols-[2.5rem_1fr_auto] md:grid-cols-[4rem_1.2fr_2fr_5rem] items-center gap-x-6 gap-y-2 border-b border-foreground/20 py-6">
+                <Link to="/collections/kitchens" hash={c.slug} className="group grid grid-cols-[2.5rem_1fr_auto] md:grid-cols-[4rem_1.2fr_2fr_5rem] items-center gap-x-6 gap-y-2 border-b border-foreground/20 py-6">
                   <span className="text-sm tabular-nums text-steel">{pad(i + spreads.length + 1)}</span>
                   <span className="font-exp text-3xl md:text-5xl transition-transform duration-500 group-hover:translate-x-2 group-hover:italic">{c.name}</span>
                   <span className="col-start-2 md:col-start-auto text-[15px] leading-relaxed text-foreground/65">{c.short} <span className="text-steel">· {c.chip}</span></span>
@@ -91,7 +91,7 @@ export function EditorialSections() {
               </li>
             ))}
           </ul>
-          <Link {...jump("collections")} className={`${kicker} mt-10 inline-flex items-center gap-3 border-b-2 border-foreground pb-1`}>{kitchensSection.cta} <span aria-hidden>→</span></Link>
+          <Link to="/collections/kitchens" className={`${kicker} mt-10 inline-flex items-center gap-3 border-b-2 border-foreground pb-1`}>{kitchensSection.cta} <span aria-hidden>→</span></Link>
         </div>
       </section>
 
@@ -99,7 +99,7 @@ export function EditorialSections() {
       <Finishes />
       <Advantage />
 
-      <section id="craft" aria-labelledby="ed-method" className="grid md:grid-cols-2 border-y-2 border-foreground">
+      <section aria-labelledby="ed-method" className="grid md:grid-cols-2 border-y-2 border-foreground">
         <div className="relative md:order-2 h-[60svh] md:h-auto md:min-h-full">
           <div className="md:sticky md:top-0 h-full md:h-[100svh] overflow-hidden">
             <img src={factory} alt="Precision steel fabrication in the STELAARC factory" loading="lazy" className="h-full w-full object-cover grayscale-[.3]" />
@@ -123,14 +123,14 @@ export function EditorialSections() {
               </li>
             ))}
           </ol>
-          <Link {...jump("craft")} className={`${kicker} mt-14 inline-flex items-center gap-3 link-line`}>{factoryStory.cta} <span aria-hidden>→</span></Link>
+          <Link to="/craft" className={`${kicker} mt-14 inline-flex items-center gap-3 link-line`}>{factoryStory.cta} <span aria-hidden>→</span></Link>
         </div>
       </section>
 
       <Faq />
       <Brochure />
 
-      <section id="enquire" aria-labelledby="ed-cta" className="grid md:grid-cols-2 min-h-[85svh]">
+      <section aria-labelledby="ed-cta" className="grid md:grid-cols-2 min-h-[85svh]">
         <div className="bg-foreground text-background flex flex-col justify-between gap-16 px-5 md:px-10 py-16 md:py-20">
           <p className={kicker}>{closingCta.eyebrow}</p>
           <div>
@@ -138,7 +138,7 @@ export function EditorialSections() {
             <Reveal delay={100}><p className="mt-8 max-w-md text-lg leading-[1.6] opacity-80">{closingCta.text}</p></Reveal>
             <Reveal delay={150}>
               <div className="mt-12 flex flex-wrap items-center gap-6">
-                <Link {...jump("enquire")} className="inline-flex items-center gap-3 bg-background text-foreground px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] transition-all duration-500 hover:tracking-[0.26em]">{closingCta.primary} <span aria-hidden>→</span></Link>
+                <Link to="/enquire" className="inline-flex items-center gap-3 bg-background text-foreground px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] transition-all duration-500 hover:tracking-[0.26em]">{closingCta.primary} <span aria-hidden>→</span></Link>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${kicker} border-b border-current pb-1`}>{closingCta.secondary}</a>
                 <a href={`mailto:${studioContact.email}`} className={`${kicker} link-line opacity-75`}>{studioContact.email}</a>
               </div>
@@ -153,7 +153,7 @@ export function EditorialSections() {
 
 export function EditorialFooter() {
   return (
-    <footer id="studio" className={`exp-editorial bg-background text-foreground ${wrap} pt-16 pb-8`}>
+    <footer className={`exp-editorial bg-background text-foreground ${wrap} pt-16 pb-8`}>
       <div className="border-t-2 border-foreground pt-10">
         <FooterLine className="font-exp text-6xl md:text-8xl leading-[0.85] tracking-[-0.03em]" />
         <FooterColumns className="mt-14 grid gap-12 sm:grid-cols-2 md:grid-cols-[1fr_1fr_1.6fr]" label={kicker} listCls="mt-5 space-y-2 text-[15px]" textCls="mt-5 text-[15px] leading-[1.75] text-foreground/75" />
