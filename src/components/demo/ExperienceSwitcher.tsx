@@ -1,7 +1,7 @@
 /**
  * Client-presentation toolbar. Deliberately styled outside the STELAARC design language
  * (system font, neutral glass) so it never reads as part of a proposal.
- * Shortcuts: 1–4 concept · M hero/full · H hide/show toolbar.
+ * Shortcuts: 1–6 concept · M hero/full · H hide/show toolbar.
  */
 import { useNavigate } from "@tanstack/react-router";
 import { Check, Eye, EyeOff, Link2 } from "lucide-react";
@@ -32,7 +32,7 @@ export function ExperienceSwitcher({ experience, preview }: { experience: Experi
       if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.defaultPrevented) return;
       if (ev.target instanceof Element && ev.target.closest("input, textarea, select, [contenteditable='true']")) return;
       const k = ev.key.toLowerCase();
-      if (k >= "1" && k <= "4") go(experienceIds[Number(k) - 1]!, preview);
+      if (k >= "1" && k <= String(experienceIds.length)) go(experienceIds[Number(k) - 1]!, preview);
       else if (k === "m") go(experience, preview === "full" ? "hero" : "full");
       else if (k === "h") setHidden((h) => !h);
     };
@@ -72,11 +72,11 @@ export function ExperienceSwitcher({ experience, preview }: { experience: Experi
 
       {hidden ? (
         <button type="button" onClick={() => setHidden(false)} aria-label="Show presentation controls (H)" title="Show presentation controls (H)"
-          className={`${shell} ${glass} ${chip} fixed z-[60] bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 grid h-10 w-10 place-items-center opacity-40 hover:opacity-100 focus-visible:opacity-100`}>
+          className={`${shell} ${glass} ${chip} fixed z-[60] bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 grid h-10 w-10 place-items-center opacity-40 hover:opacity-100 focus-visible:opacity-100`}>
           <Eye className="h-4 w-4" aria-hidden />
         </button>
       ) : (
-        <div className={`${shell} fixed z-[60] inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col items-center gap-2 px-3 pointer-events-none`}>
+        <div className={`${shell} fixed z-[60] inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col items-center gap-2 px-3 pointer-events-none`}>
           <p className={`${glass} lg:hidden rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[var(--brand-ivory)]/80`}>
             {active.index} {active.label} <span className="text-[var(--brand-limestone)]/45">· from {active.hero}</span>
           </p>
@@ -91,7 +91,7 @@ export function ExperienceSwitcher({ experience, preview }: { experience: Experi
                   <button key={x.id} ref={(el) => { radios.current[i] = el; }} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1}
                     title={`${x.label} — ${x.mood} (from the ${x.hero} hero) · key ${i + 1}`}
                     onClick={() => go(x.id, preview)} onKeyDown={(e) => onRadioKey(e, i)}
-                    className={`${chip} flex h-9 items-center gap-2 px-3 ${on ? "bg-[var(--brand-ivory)] text-[var(--brand-espresso)]" : "hover:bg-[var(--brand-ivory)]/10 hover:text-[var(--brand-ivory)]"}`}>
+                    className={`${chip} flex h-9 items-center gap-2 px-2 sm:px-3 ${on ? "bg-[var(--brand-ivory)] text-[var(--brand-espresso)]" : "hover:bg-[var(--brand-ivory)]/10 hover:text-[var(--brand-ivory)]"}`}>
                     <span className="tabular-nums font-medium">{x.index}</span>
                     <span className="hidden lg:inline">{x.label}</span>
                   </button>
@@ -112,7 +112,7 @@ export function ExperienceSwitcher({ experience, preview }: { experience: Experi
             </div>
             <span aria-hidden className="mx-1 h-5 w-px bg-[var(--brand-ivory)]/15" />
             <button type="button" onClick={copy} aria-label={copied ? "Link copied" : "Copy link to this concept"} title="Copy shareable link"
-              className={`${chip} grid h-9 w-9 place-items-center hover:bg-[var(--brand-ivory)]/10 hover:text-[var(--brand-ivory)]`}>
+              className={`${chip} hidden sm:grid h-9 w-9 place-items-center hover:bg-[var(--brand-ivory)]/10 hover:text-[var(--brand-ivory)]`}>
               {copied ? <Check className="h-4 w-4 text-[var(--brand-bronze)]" aria-hidden /> : <Link2 className="h-4 w-4" aria-hidden />}
             </button>
             <button type="button" onClick={() => setHidden(true)} aria-label="Hide presentation controls (H)" title="Clean preview (H)"

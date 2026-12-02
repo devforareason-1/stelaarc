@@ -243,6 +243,10 @@
 
 @utility field { width:100%; background:transparent; border:0; border-bottom:1px solid color-mix(in oklab, var(--foreground) 22%, transparent); padding:.9rem 0; font-size:1rem; color:var(--foreground); outline:none; transition:border-color .5s, box-shadow .5s; &:focus{border-color:var(--foreground); box-shadow:0 1px 0 var(--detail);} &:focus-visible{outline:none;} &::placeholder{color:color-mix(in oklab, var(--foreground) 50%, transparent);} &[aria-invalid="true"]{border-color:var(--destructive);} }
 body { transition: background-color .6s ease, color .6s ease; }
+/* Emphasised half of a two-part heading. Italic + steel-light by default; concepts restyle it via
+ * --em-style/--em-color. `.dark` islands reset the colour so it never inherits a light-ground value. */
+@utility em-accent { font-style:var(--em-style, italic); color:var(--em-color, var(--steel-light)); }
+.dark { --em-color: initial; }
 
 /* ───────────────────────── Experience concepts ─────────────────────────
  * Each landing-page concept is a scoped token set. Fonts/shape tokens always apply;
@@ -285,12 +289,99 @@ body { transition: background-color .6s ease, color .6s ease; }
   --steel: #5e5043; --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 16%, transparent);
   --detail: var(--brand-bronze-deep); --exp-accent: #5c4c37; color-scheme: light;
 }
+.exp-showroom { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:999px; font-family:var(--exp-sans); }
+/* 05 · Showroom — customer-first: bright Ivory ground, Limestone cards, Espresso pills, Bronze-ink accents. */
+.exp-showroom:not(.dark) {
+  --background: var(--brand-ivory-bright); --foreground: var(--brand-espresso-deep); --card: var(--brand-limestone);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 14%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); color-scheme: light;
+}
+.exp-showroom:not(.dark) { --em-color: var(--brand-bronze-ink); }
+.exp-showroom .btn-primary:hover { background:var(--brand-bronze-ink); color:var(--brand-ivory); }
+.exp-showroom .dark .btn-primary:hover, .exp-showroom.dark .btn-primary:hover { background:var(--brand-bronze); color:var(--brand-espresso-night); }
+
+.exp-viewer { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:999px; font-family:var(--exp-sans); }
+/* 06 · Room Viewer — the hero is an interactive frame over a blurred room; the page below is warm Limestone. */
+.exp-viewer:not(.dark) {
+  --background: var(--brand-ivory); --foreground: var(--brand-espresso-deep); --card: var(--brand-limestone);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 14%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); --em-color: var(--brand-bronze-ink); color-scheme: light;
+}
+.exp-viewer .dark .btn-primary:hover, .exp-viewer.dark .btn-primary:hover { background:var(--brand-bronze); color:var(--brand-espresso-night); }
+.exp-warm { --exp-display:"Cormorant Garamond", serif; --exp-sans:"Manrope", sans-serif; --btn-radius:999px; font-family:var(--exp-sans); }
+/* 07 · Warm — the five brand colours used as they are: Warm Ivory ground, Soft Limestone and Sand Beige
+ * planes, Dark Espresso type, Champagne Bronze only as metal sheen and lines (bronze-ink when it is text). */
+.exp-warm:not(.dark) {
+  --background: var(--brand-ivory); --foreground: var(--brand-espresso); --card: var(--brand-limestone);
+  --steel: var(--brand-taupe); --steel-light: var(--brand-espresso-soft); --border: color-mix(in oklab, var(--brand-espresso) 13%, transparent);
+  --detail: var(--brand-bronze-deep); --exp-accent: var(--brand-bronze-ink); --em-color: var(--brand-bronze-ink); color-scheme: light;
+  --shadow: color-mix(in oklab, var(--brand-espresso) 26%, transparent);
+}
+.exp-warm .btn-primary:hover { background:var(--brand-bronze-ink); color:var(--brand-ivory); }
+.exp-warm .dark .btn-primary:hover, .exp-warm.dark .btn-primary:hover { background:var(--brand-bronze); color:var(--brand-espresso-night); }
+/* Warm motion: warm light breathing across the hero; champagne ribbons drawing in; photo slowly settling. */
+@utility warm-glow { animation:warm-glow 14s ease-in-out infinite alternate; will-change:transform, opacity; }
+@utility warm-ribbon { stroke-dasharray:1; stroke-dashoffset:1; animation:warm-draw 3.2s cubic-bezier(.6,0,.2,1) .4s forwards; }
+@utility warm-settle { animation:warm-settle 9s cubic-bezier(.2,.7,.1,1) both; will-change:transform; backface-visibility:hidden; }
+@keyframes warm-glow { from { transform:translate3d(-4%, -2%, 0) scale(1); opacity:.75; } to { transform:translate3d(5%, 3%, 0) scale(1.12); opacity:1; } }
+@keyframes warm-draw { to { stroke-dashoffset:0; } }
+@keyframes warm-settle { from { transform:scale(1.12) translateZ(0); } to { transform:scale(1.02) translateZ(0); } }
+/* Photos are dark and moody; this lifts shadows and adds a soft golden cast so they sit on the warm page. */
+@utility warm-grade { filter:brightness(1.38) contrast(.84) saturate(.9) sepia(.22); }
+/* Leaf shadows: blurred, multiplied, swaying slowly from the top-left corner. */
+@utility warm-leaves { transform-origin:0 0; filter:blur(5px); mix-blend-mode:multiply; animation:warm-sway 11s ease-in-out infinite alternate; will-change:transform; }
+@keyframes warm-sway { from { transform:rotate(-1.8deg) translate3d(0,0,0); } to { transform:rotate(1.6deg) translate3d(1.5%,1%,0); } }
+/* Images rise into their arch: the clip is a dome moving up, the photo settles from 1.15. */
+@utility arch-wipe { clip-path:inset(100% 0 0 0 round 999px 999px 0 0); transition:clip-path 1.6s cubic-bezier(.7,0,.2,1); & > img{transform:scale(1.15); transition:transform 2.4s cubic-bezier(.2,.7,.1,1);} &[data-in]{clip-path:inset(0 0 0 0 round 999px 999px 28px 28px);} &[data-in] > img{transform:scale(1);} }
+/* Primary buttons: a slow champagne shine crosses on hover. */
+.exp-warm .btn-primary::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg, transparent 30%, color-mix(in oklab, var(--brand-champagne) 55%, transparent) 50%, transparent 70%); transform:translateX(-120%); transition:transform 1.1s cubic-bezier(.2,.7,.1,1); }
+.exp-warm .btn-primary:hover::before { transform:translateX(120%); }
+/* Shared homepage blocks inside Warm: same label style, height-aware spacing and heading size as the
+ * concept's own sections, and the brochure as a soft rounded card. Plain (unlayered) CSS so it outranks the
+ * blocks' Tailwind utilities, scoped to .exp-warm so other concepts are untouched. */
+.exp-warm .eyebrow { font-size:10px; letter-spacing:.38em; color:var(--exp-accent); }
+.exp-warm #brochure > div { border-color:transparent; border-radius:32px; background:var(--card); }
+@media (width >= 48rem) {
+  .exp-warm #steel { padding-block:clamp(5.5rem,16svh,10rem); }
+  .exp-warm :is(#brochure, section[aria-labelledby="faq-h"]) { padding-block:clamp(4.5rem,14svh,8rem); }
+  .exp-warm :is(#steel, section[aria-labelledby="faq-h"]) h2.font-exp { font-size:clamp(2.75rem, min(5.4vw, 10svh), 4.5rem); line-height:1; }
+  .exp-warm #brochure > div { padding:clamp(2rem,7svh,3.5rem); }
+}
+/* Viewer motion: the frame tilts and lands; rooms swap with a motion-blur swipe; dots and cards pop. */
+@utility viewer-land { transform-origin:50% 100%; animation:viewer-land 1.5s cubic-bezier(.2,.75,.15,1) both; }
+@utility scene-in-right { animation:scene-in-right .9s cubic-bezier(.65,0,.25,1) both; }
+@utility scene-in-left { animation:scene-in-left .9s cubic-bezier(.65,0,.25,1) both; }
+@utility scene-out-left { animation:scene-out-left .9s cubic-bezier(.65,0,.25,1) both; }
+@utility scene-out-right { animation:scene-out-right .9s cubic-bezier(.65,0,.25,1) both; }
+@utility spot-pop { animation:spot-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+@utility card-pop { transform-origin:left bottom; animation:card-pop .45s cubic-bezier(.2,1.2,.4,1) both; }
+@utility room-fill { transform:scaleX(0); animation:room-fill linear forwards; }
+/* CSS "cover": the box keeps the photo's ratio, fills the frame, and is anchored like object-position (phone / desktop). */
+@utility room-cover { left:var(--mx,50%); top:var(--my,50%); translate:calc(var(--mx,50%) * -1) calc(var(--my,50%) * -1); @media (width >= 48rem) { left:var(--px,50%); top:var(--py,50%); translate:calc(var(--px,50%) * -1) calc(var(--py,50%) * -1); } }
+@keyframes viewer-land { from { opacity:0; transform:perspective(1800px) rotateX(16deg) translateY(70px) scale(.9); } to { opacity:1; transform:none; } }
+@keyframes scene-in-right { from { transform:translateX(35%) scale(1.06); filter:blur(28px); opacity:0; } to { transform:none; filter:none; opacity:1; } }
+@keyframes scene-in-left { from { transform:translateX(-35%) scale(1.06); filter:blur(28px); opacity:0; } to { transform:none; filter:none; opacity:1; } }
+@keyframes scene-out-left { to { transform:translateX(-35%) scale(1.06); filter:blur(28px); opacity:0; } }
+@keyframes scene-out-right { to { transform:translateX(35%) scale(1.06); filter:blur(28px); opacity:0; } }
+@keyframes spot-pop { from { opacity:0; transform:translate(-50%,-50%) scale(0); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+@keyframes card-pop { from { opacity:0; transform:translateY(10px) scale(.92); } to { opacity:1; transform:none; } }
+@keyframes room-fill { to { transform:scaleX(1); } }
+/* Room Viewer still rooms: an 8 s eased push-in done on the GPU (sub-pixel smooth, full photo quality, nothing to download). */
+@utility room-push { animation:room-push 8s cubic-bezier(.45,0,.55,1) forwards; will-change:transform; backface-visibility:hidden; }
+@keyframes room-push { from { transform:scale(1) translateZ(0); } to { transform:scale(1.1) translateZ(0); } }
+
 /* Overscroll / gaps take the concept's ground colour. */
 body:has(main.exp-architectural) { background-color: var(--brand-ivory); }
 body:has(main.exp-cinematic) { background-color: var(--brand-espresso-night); }
 body:has(main.exp-editorial) { background-color: var(--brand-ivory-bright); }
 body:has(main.exp-immersive) { background-color: var(--brand-limestone); }
+body:has(main.exp-showroom) { background-color: var(--brand-ivory-bright); }
+body:has(main.exp-viewer) { background-color: var(--brand-ivory); }
+body:has(main.exp-warm) { background-color: var(--brand-ivory); }
 
+.exp-architectural { --em-style: normal; }
+.exp-architectural:not(.dark) { --em-color: var(--brand-taupe); }
+.exp-immersive:not(.dark) { --em-color: #5c4c37; }
 .exp-editorial .eyebrow { letter-spacing:.22em; font-weight:500; }
 .exp-editorial .btn-primary, .exp-editorial .btn-ghost { letter-spacing:.18em; font-weight:500; }
 .exp-editorial .btn-primary:hover { letter-spacing:.24em; }
@@ -324,8 +415,15 @@ body:has(main.exp-immersive) { background-color: var(--brand-limestone); }
 .exp-cinematic:not(.dark) { --page: var(--brand-espresso-night); }
 .exp-editorial:not(.dark) { --page: var(--brand-ivory-bright); }
 .exp-immersive:not(.dark) { --page: var(--brand-limestone); }
+.exp-showroom:not(.dark) { --page: var(--brand-ivory-bright); }
+.exp-viewer:not(.dark) { --page: var(--brand-ivory); }
+.exp-warm:not(.dark) { --page: var(--brand-ivory); }
 /* Tinted band (bg-card, incl. dark islands on a light page) that fades in from and out to the page. */
 /* Stops follow an ease-in-out curve so the ramp has no visible start/end line. */
 @utility blend-y { background: linear-gradient(in oklab to bottom, var(--page) 0, color-mix(in oklab, var(--page) 85%, var(--card)) calc(var(--blend) * .25), color-mix(in oklab, var(--page) 50%, var(--card)) calc(var(--blend) * .5), color-mix(in oklab, var(--page) 15%, var(--card)) calc(var(--blend) * .75), var(--card) var(--blend), var(--card) calc(100% - var(--blend)), color-mix(in oklab, var(--page) 15%, var(--card)) calc(100% - var(--blend) * .75), color-mix(in oklab, var(--page) 50%, var(--card)) calc(100% - var(--blend) * .5), color-mix(in oklab, var(--page) 85%, var(--card)) calc(100% - var(--blend) * .25), var(--page) 100%); }
 /* Hand-off from a dark hero to whatever the page ground is (see <Seam />). */
 @utility seam { display:block; height:calc(var(--blend) * 1.25); pointer-events:none; background:linear-gradient(in oklab to bottom, var(--hero-ground) 0%, color-mix(in oklab, var(--hero-ground) 88%, var(--page)) 25%, color-mix(in oklab, var(--hero-ground) 50%, var(--page)) 50%, color-mix(in oklab, var(--hero-ground) 12%, var(--page)) 75%, var(--page) 100%); }
+
+/* Landing-only build: nav links jump to sections on "/" — clear the fixed header and glide there. */
+html { scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

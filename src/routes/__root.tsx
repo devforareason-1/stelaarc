@@ -10,30 +10,23 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { SiteHeader } from "../components/site";
+import { MobileBar, MobileBarSpacer, SiteHeader, WhatsAppFloat, meta } from "../components/site";
+import { notFoundCopy, shareCopy } from "../lib/content";
 import { ExperienceFooter } from "../components/experiences";
 import { Toaster } from "../components/ui/sonner";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <main className="dark relative flex min-h-[100svh] items-center overflow-hidden bg-background px-6 md:px-12 pt-32 pb-24 text-foreground">
+      <div className="grain absolute inset-0 pointer-events-none" />
+      <div className="relative max-w-3xl">
+        <p className="eyebrow">{notFoundCopy.eyebrow}</p>
+        <h1 className="font-display mt-8 text-5xl md:text-8xl leading-[0.95]">{notFoundCopy.title} <span className="em-accent">{notFoundCopy.accent}</span></h1>
+        <p className="mt-8 max-w-lg text-lg font-light text-foreground/75">{notFoundCopy.text}</p>
+        <Link to="/" className="btn-primary mt-12">{notFoundCopy.cta} <span aria-hidden>→</span></Link>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -74,19 +67,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Each content route, / included, sets its own head() with meta(); all share one brand image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "STELAARC — Architecture in Steel" },
-      { name: "description", content: "Design and manufacturing studio for premium interiors in Bengaluru." },
       { name: "author", content: "STELAARC" },
-      { property: "og:title", content: "STELAARC — Architecture in Steel" },
-      { property: "og:description", content: "Design and manufacturing studio for premium interiors in Bengaluru." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-          ],
+      // Title, description and share image come from each route's head() via meta() in site.tsx,
+      // so the 404 page gets the brand share preview from here.
+      ...meta(shareCopy.title, shareCopy.description),
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -128,6 +117,9 @@ function RootComponent() {
       <SiteHeader />
       <Outlet />
       <ExperienceFooter />
+      <MobileBarSpacer />
+      <WhatsAppFloat />
+      <MobileBar />
       <Toaster />
     </QueryClientProvider>
   );

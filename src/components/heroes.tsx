@@ -3,16 +3,18 @@
  * motion now writes styles through refs inside rAF instead of re-rendering React on
  * every scroll / mouse frame, and pauses when the hero is off-screen.
  */
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import hero from "@/assets/hero.jpg";
 import wardrobe from "@/assets/wardrobe.jpg";
 import factory from "@/assets/factory.jpg";
 import heroFilm from "@/assets/hero-film.mp4";
-import { Ctas, ScrollCue } from "@/components/HeroCopy";
+import { Ctas, HeroNote, ScrollCue, heroLineOne } from "@/components/HeroCopy";
 import { prefersReducedMotion } from "@/hooks/use-experience";
 import { heroCopy } from "@/lib/content";
 import type { ExperienceId } from "@/lib/experiences";
+import { ShowroomHero } from "@/components/experiences/Showroom";
+import { ViewerHero } from "@/components/experiences/Viewer";
+import { WarmHero } from "@/components/experiences/Warm";
 
 /* ── 02 · Film (original main hero) ─────────────────────────────────────────── */
 export function FilmHero() {
@@ -60,17 +62,14 @@ export function FilmHero() {
         </h1>
         <div className="mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <p className="rise max-w-md text-base md:text-lg font-light leading-relaxed text-foreground/75" style={{ animationDelay: "1700ms" }}>{heroCopy.intro}</p>
-          <div className="rise flex flex-wrap gap-4" style={{ animationDelay: "1900ms" }}>
-            <Link to="/studio" className="btn-primary">Explore STELAARC <span aria-hidden>→</span></Link>
-            <Link to="/enquire" className="btn-ghost">Start a Project</Link>
-          </div>
+          <Ctas />
         </div>
       </div>
       <a href="#intro" aria-label="Scroll down" className="rise absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3" style={{ animationDelay: "2300ms" }}>
         <span className="text-[9px] uppercase tracking-[0.4em] text-steel">Scroll</span>
         <span className="relative block h-12 w-px bg-steel/25 overflow-hidden"><span className="scroll-dot" /></span>
       </a>
-      <div className="rise absolute bottom-8 right-6 md:right-12 z-10 hidden md:block text-[10px] uppercase tracking-[0.35em] text-steel" style={{ animationDelay: "2300ms" }}>Bengaluru, Karnataka</div>
+      <HeroNote />
     </section>
   );
 }
@@ -104,6 +103,7 @@ export function ShutterHero() {
         </div>
       </div>
       <ScrollCue />
+      <HeroNote />
     </section>
   );
 }
@@ -155,8 +155,8 @@ export function WindowHero() {
         <div ref={title} className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <p className="rise eyebrow" style={{ animationDelay: "600ms" }}>{heroCopy.eyebrow}</p>
           <h1 className="font-display mt-4 text-center text-[13vw] md:text-[10vw] leading-[0.85] mix-blend-difference">
-            <span className="mask"><span className="mask-inner" style={{ animationDelay: "900ms" }}><span ref={slide} className="inline-block">Not Just</span></span></span>
-            <span className="mask"><span className="mask-inner" style={{ animationDelay: "1100ms" }}>Designed.</span></span>
+            <span className="mask"><span className="mask-inner" style={{ animationDelay: "900ms" }}><span ref={slide} className="inline-block">{heroLineOne[0]}</span></span></span>
+            <span className="mask"><span className="mask-inner" style={{ animationDelay: "1100ms" }}>{heroLineOne[1]}</span></span>
           </h1>
         </div>
         <div ref={outro} className="absolute inset-0 flex flex-col items-center justify-center text-center px-6" style={{ opacity: 0, transform: "translateY(40px)", pointerEvents: "none" }}>
@@ -165,6 +165,7 @@ export function WindowHero() {
           <div className="mt-10"><Ctas center /></div>
         </div>
         <div ref={cue} className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[9px] uppercase tracking-[0.4em] text-steel">Scroll to open</div>
+        <HeroNote />
       </div>
     </section>
   );
@@ -217,8 +218,8 @@ export function LightHero() {
         <div className="max-w-3xl">
           <p className="rise eyebrow" style={{ animationDelay: "800ms" }}>{heroCopy.eyebrow}</p>
           <h1 className="font-display mt-6 text-[14vw] md:text-[7.5vw] leading-[0.92]">
-            <span className="mask"><span className="mask-inner" style={{ animationDelay: "1000ms" }}>Not Just</span></span>
-            <span className="mask"><span className="mask-inner" style={{ animationDelay: "1200ms" }}>Designed.</span></span>
+            <span className="mask"><span className="mask-inner" style={{ animationDelay: "1000ms" }}>{heroLineOne[0]}</span></span>
+            <span className="mask"><span className="mask-inner" style={{ animationDelay: "1200ms" }}>{heroLineOne[1]}</span></span>
             <span className="mask"><span className="mask-inner italic text-steel-light" style={{ animationDelay: "1500ms" }}>{heroCopy.lines[1]}</span></span>
           </h1>
           <p className="rise mt-8 max-w-md text-lg font-light text-foreground/75" style={{ animationDelay: "1700ms" }}>{heroCopy.intro}</p>
@@ -227,6 +228,7 @@ export function LightHero() {
         </div>
       </div>
       <ScrollCue />
+      <HeroNote />
     </section>
   );
 }
@@ -236,4 +238,7 @@ export const heroByExperience: Record<ExperienceId, () => React.JSX.Element> = {
   cinematic: FilmHero,
   editorial: WindowHero,
   immersive: LightHero,
+  showroom: ShowroomHero,
+  viewer: ViewerHero,
+  warm: WarmHero,
 };
