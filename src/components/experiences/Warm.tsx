@@ -1,9 +1,9 @@
 /**
- * 07 — Warm Atelier: the five brand colours used as they are (Warm Ivory, Soft Limestone, Sand Beige,
+ * 07 — Warm: the five brand colours used as they are (Warm Ivory, Soft Limestone, Sand Beige,
  * Champagne Bronze, Dark Espresso). A light, sunlit hero, unlike the other concepts' dark ones: an
  * arch-framed room, leaf shadows swaying over the ground, champagne "brushed metal" ribbons that drift
  * with scroll and catch a light that follows the pointer. Arches repeat through the page; photos are
- * warm-graded (`atelier-warm`) so the dark photography sits on the light page; one Espresso band
+ * warm-graded (`warm-grade`) so the dark photography sits on the light page; one Espresso band
  * (Craft) gives the page its rhythm. Every line of copy comes from content.ts.
  */
 import { Link } from "@tanstack/react-router";
@@ -50,7 +50,7 @@ function ArchReveal({ src, alt, className = "", imgStyle }: { src: string; alt: 
     // Observe the unclipped wrapper: Chrome treats a fully clip-path'd target as never intersecting.
     <div ref={ref} className={`relative ${className}`}>
       <div data-in={inView ? "" : undefined} className={`arch-wipe absolute inset-0 overflow-hidden ${arch}`}>
-        <img src={src} alt={alt} loading="lazy" decoding="async" style={imgStyle} className="atelier-warm h-full w-full object-cover" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" style={imgStyle} className="warm-grade h-full w-full object-cover" />
       </div>
     </div>
   );
@@ -87,7 +87,7 @@ const rooms: { label: string; to: SectionId; svg: ReactNode }[] = [
 /** Two broad champagne bands with a thin highlight each — the curved brushed-metal motif from the brand board. */
 function Ribbons({ id, className = "", draw = true }: { id: string; className?: string; draw?: boolean }) {
   const bands = ["M 900 40 C 640 160, 560 470, 150 900", "M 980 250 C 760 330, 700 640, 420 980"];
-  const anim = draw ? "atelier-ribbon" : "";
+  const anim = draw ? "warm-ribbon" : "";
   return (
     <svg viewBox="0 0 900 900" preserveAspectRatio="xMaxYMid slice" aria-hidden className={className}>
       <defs>
@@ -124,7 +124,7 @@ function Leaves({ className = "" }: { className?: string }) {
   );
 }
 
-export function AtelierHero() {
+export function WarmHero() {
   const [first, second] = heroCopy.lines;
   const section = useRef<HTMLElement>(null);
   const ribbons = useRef<HTMLDivElement>(null);
@@ -157,11 +157,11 @@ export function AtelierHero() {
   }, []);
 
   return (
-    <section ref={section} aria-labelledby="at-hero" className="exp-atelier relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-background text-foreground">
+    <section ref={section} aria-labelledby="at-hero" className="exp-warm relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-background text-foreground">
       {/* Warm ground, a slow pool of light, leaf shadows, then the champagne ribbons and the light they catch. */}
       <div aria-hidden className="absolute inset-0 -z-20 bg-[linear-gradient(118deg,var(--brand-ivory-bright)_0%,var(--brand-ivory)_42%,var(--brand-limestone)_100%)]" />
-      <div aria-hidden className="atelier-glow absolute -left-[15%] -top-[25%] -z-10 h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--brand-champagne)_60%,transparent),transparent)]" />
-      <Leaves className="atelier-leaves absolute -left-24 -top-16 -z-10 w-[85vw] max-w-[700px] opacity-[0.09] md:w-[44vw]" />
+      <div aria-hidden className="warm-glow absolute -left-[15%] -top-[25%] -z-10 h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--brand-champagne)_60%,transparent),transparent)]" />
+      <Leaves className="warm-leaves absolute -left-24 -top-16 -z-10 w-[85vw] max-w-[700px] opacity-[0.09] md:w-[44vw]" />
       <div ref={ribbons} aria-hidden className="absolute inset-0 -z-10 will-change-transform">
         <Ribbons id="at-sheen-hero" className="absolute inset-y-0 right-0 h-full w-full md:w-[70vw]" />
       </div>
@@ -180,7 +180,7 @@ export function AtelierHero() {
           <p className="rise mt-[clamp(1rem,3.5svh,2rem)] max-w-md text-base md:max-w-lg md:text-[clamp(.95rem,2.1svh,1.125rem)] font-light leading-relaxed text-foreground/75" style={{ animationDelay: "900ms" }}>{heroCopy.intro}</p>
           {/* Phone: the room comes up before the buttons instead of below the fold. */}
           <div className={`rise md:hidden mt-8 h-56 overflow-hidden ${arch} ring-1 ring-[var(--brand-bronze)]/30 shadow-[0_30px_60px_-30px_var(--shadow)]`} style={{ animationDelay: "1100ms" }}>
-            <img src={hero} alt="Steel kitchen with a stone-finished island (illustrative)" decoding="async" className="atelier-warm atelier-settle h-full w-full object-cover" style={{ objectPosition: "60% 72%" }} />
+            <img src={hero} alt="Steel kitchen with a stone-finished island (illustrative)" decoding="async" className="warm-grade warm-settle h-full w-full object-cover" style={{ objectPosition: "60% 72%" }} />
           </div>
           <div className="mt-[clamp(1.25rem,4.5svh,2.5rem)]"><Ctas /></div>
         </div>
@@ -190,13 +190,13 @@ export function AtelierHero() {
           <div className="relative">
           <div className={`rise relative ${arch} overflow-hidden bg-card shadow-[0_50px_90px_-40px_var(--shadow)] ring-1 ring-[var(--brand-bronze)]/30`} style={{ animationDelay: "500ms" }}>
             <div className="aspect-[4/5] h-[clamp(17rem,calc(100svh-15rem),37.5rem)] max-w-full">
-              <img src={hero} alt="Steel kitchen with a stone-finished island (illustrative)" fetchPriority="high" decoding="async" className="atelier-warm atelier-settle h-full w-full object-cover" style={{ objectPosition: "62% 70%" }} />
+              <img src={hero} alt="Steel kitchen with a stone-finished island (illustrative)" fetchPriority="high" decoding="async" className="warm-grade warm-settle h-full w-full object-cover" style={{ objectPosition: "62% 70%" }} />
             </div>
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[var(--brand-espresso)]/20 via-transparent to-[var(--brand-ivory)]/15" />
           </div>
           {/* Small overlapping card: the material promise. */}
           <div className="rise absolute bottom-[8%] -left-12 flex w-[16rem] items-center gap-4 rounded-[22px] bg-[var(--brand-ivory-bright)]/90 p-3 pr-5 shadow-[0_30px_60px_-30px_var(--shadow)] ring-1 ring-foreground/10 backdrop-blur-md" style={{ animationDelay: "1300ms" }}>
-            <img src={vanity} alt="" decoding="async" className="atelier-warm h-16 w-16 shrink-0 rounded-[16px] object-cover" />
+            <img src={vanity} alt="" decoding="async" className="warm-grade h-16 w-16 shrink-0 rounded-[16px] object-cover" />
             <p className="font-exp text-xl leading-tight">{materialStory.title} <span className="em-accent">{materialStory.accent}</span></p>
           </div>
           </div>
@@ -219,7 +219,7 @@ export function AtelierHero() {
   );
 }
 
-export function AtelierSections() {
+export function WarmSections() {
   return (
     <>
       <TrustBar />
@@ -297,7 +297,7 @@ function Kitchens() {
                 <div className={`relative aspect-[4/5] overflow-hidden rounded-[24px] ring-1 ring-foreground/10 ${lift}`} style={{ background: collectionTexture[c.slug] ?? tx.stone }}>
                   <span title={c.chip} className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-[var(--brand-ivory-bright)]/85 px-3 py-1.5 text-[10px] tracking-[0.12em] text-foreground backdrop-blur">{c.chip}</span>
                   <div className={`absolute bottom-4 right-4 h-[46%] w-[38%] overflow-hidden ${arch} ring-2 ring-[var(--brand-ivory-bright)]/80 shadow-[0_20px_40px_-20px_var(--shadow)]`}>
-                    <img src={c.image} alt={`${c.name} kitchen collection (illustrative)`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} className="atelier-warm absolute inset-0 h-full w-full object-cover scale-[1.4] transition-transform duration-[1800ms] ease-out group-hover:scale-[1.55]" />
+                    <img src={c.image} alt={`${c.name} kitchen collection (illustrative)`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} className="warm-grade absolute inset-0 h-full w-full object-cover scale-[1.4] transition-transform duration-[1800ms] ease-out group-hover:scale-[1.55]" />
                   </div>
                 </div>
                 <div className="mt-5 flex items-baseline gap-4">
@@ -422,7 +422,7 @@ function Craft() {
             <Reveal delay={100}><h2 id="at-craft" className={`${h2} ${gap}`}>{factoryStory.title} <span className="em-accent">{factoryStory.accent}</span></h2></Reveal>
             <Reveal delay={180}><p className={`${gap} max-w-md text-base md:text-[clamp(.95rem,2.1svh,1.125rem)] font-light leading-relaxed text-foreground/75`}>{factoryStory.text}</p></Reveal>
             <Reveal delay={240} className="mt-[clamp(1.5rem,5svh,2.5rem)] hidden md:block">
-              <Parallax src={factory} alt="STELAARC's own fabrication facility (illustrative)" className="aspect-[5/4] max-h-[45svh] rounded-[28px] ring-1 ring-[var(--brand-bronze)]/30" imgClassName="atelier-warm" drift={-30} zoom={1.15} />
+              <Parallax src={factory} alt="STELAARC's own fabrication facility (illustrative)" className="aspect-[5/4] max-h-[45svh] rounded-[28px] ring-1 ring-[var(--brand-bronze)]/30" imgClassName="warm-grade" drift={-30} zoom={1.15} />
             </Reveal>
           </div>
           <div role="list" className="grid gap-4 sm:grid-cols-2 md:col-span-6 md:col-start-7 md:self-center">
@@ -442,9 +442,9 @@ function Craft() {
   );
 }
 
-export function AtelierFooter() {
+export function WarmFooter() {
   return (
-    <footer id="studio" className={`exp-atelier relative isolate overflow-hidden rounded-t-[36px] bg-card text-foreground ${wrap} pt-16 md:pt-[clamp(3.5rem,10svh,5rem)] pb-10`}>
+    <footer id="studio" className={`exp-warm relative isolate overflow-hidden rounded-t-[36px] bg-card text-foreground ${wrap} pt-16 md:pt-[clamp(3.5rem,10svh,5rem)] pb-10`}>
       <Ribbons id="at-sheen-foot" draw={false} className="absolute -right-10 top-0 -z-10 h-[70%] w-[60%] opacity-50" />
       <div className="flex flex-col items-center text-center">
         <FooterLine className="font-exp text-4xl md:text-6xl font-light leading-none" />
